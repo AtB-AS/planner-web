@@ -62,4 +62,4 @@ export const SALESURL: string =
 // JOURNEY_BASE_URL points to a local journey service during development.
 export const JOURNEYURL: string =
   (process.env.JOURNEY_BASE_URL ?? getServiceUrl('http://', 'JOURNEY', false)) +
-  '/journey';
+  '/internal';

@@ -21,7 +21,7 @@ function createJourneyServiceApi(
 ): JourneyServiceApi {
   return {
     async saveTrip(tripPattern) {
-      const result = await request('/v1/trip', {
+      const result = await request('/trip', {
         method: 'POST',
         body: JSON.stringify({ tripPattern }),
       });
@@ -29,7 +29,7 @@ function createJourneyServiceApi(
     },
     async getTrip(tripId) {
       try {
-        const result = await request(`/v1/trip/${tripId}`);
+        const result = await request(`/trip/${tripId}`);
         return (await result.json()).tripPattern;
       } catch (e) {
         if (e instanceof ApplicationError && e.status === 404) return;
