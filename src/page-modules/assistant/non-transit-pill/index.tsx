@@ -6,7 +6,7 @@ import {
 } from '@atb/modules/transport-mode';
 import { PageText, TranslateFunction, useTranslation } from '@atb/translations';
 import { secondsToDurationShort } from '@atb/utils/date';
-import { useOpenTrip } from '@atb/page-modules/trip/use-open-trip';
+import { useOpenTrip } from '@atb/page-modules/journey/use-open-trip';
 import type { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
 
 type NonTransitTripProps = {

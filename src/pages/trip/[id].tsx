@@ -1,6 +1,6 @@
 import DefaultLayout from '@atb/layouts/default';
 import { NextPage } from 'next';
-import { withTripClient } from '@atb/page-modules/trip/server';
+import { withTripClient } from '@atb/page-modules/journey/server';
 import { toExtendedTripPattern } from '@atb/page-modules/assistant/server/bff-trips';
 import { validate as isUuid } from 'uuid';
 import {

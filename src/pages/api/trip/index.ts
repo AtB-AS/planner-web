@@ -4,7 +4,7 @@ import {
   RefreshTripRequestBodySchema,
 } from '@atb/page-modules/assistant';
 import { toBffTripPattern } from '@atb/page-modules/assistant/server/bff-trips';
-import { handlerWithTripClient } from '@atb/page-modules/trip/server';
+import { handlerWithTripClient } from '@atb/page-modules/journey/server';
 import { ApiError } from 'next/dist/server/api-utils';
 import { z } from 'zod';
 

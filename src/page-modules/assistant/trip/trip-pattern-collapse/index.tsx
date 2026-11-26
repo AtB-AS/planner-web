@@ -14,7 +14,7 @@ import { useLiveVehicleServiceJourneyIds } from '@atb/page-modules/assistant/det
 import { TripSummaryPanel } from '@atb/page-modules/assistant/trip-summary-panel';
 import TravelCard from '@atb/page-modules/assistant/trip/travel-card';
 import { tripSummary } from '../utils.ts';
-import { useOpenTrip } from '@atb/page-modules/trip/use-open-trip';
+import { useOpenTrip } from '@atb/page-modules/journey/use-open-trip';
 
 const ANIMATION_DURATION = 0.2;
 
