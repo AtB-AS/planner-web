@@ -58,7 +58,9 @@ export const getServerSideProps = withAccessLogging(
           };
         }
 
-        const storedTrip = await client.getTrip(params.id);
+        const storedTrip = await client
+          .getTrip(params.id)
+          .catch(() => undefined);
 
         if (!storedTrip) {
           return {
@@ -66,9 +68,15 @@ export const getServerSideProps = withAccessLogging(
           };
         }
 
-        const tripPattern = await client.refreshSingleTrip(
-          toExtendedTripPattern(storedTrip),
-        );
+        const tripPattern = await client
+          .refreshSingleTrip(toExtendedTripPattern(storedTrip))
+          .catch(() => undefined);
+
+        if (!tripPattern) {
+          return {
+            props: { empty: true },
+          };
+        }
 
         return {
           props: { tripPatterns: [tripPattern] },
