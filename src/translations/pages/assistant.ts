@@ -436,11 +436,18 @@ const AssistantInternal = {
     },
   },
   details: {
-    errorDefault: _(
-      'Vi kunne ikke oppdatere reiseforslaget ditt. Det kan hende reisen har endra seg eller er utdatert?',
-      'We could not update your trip plan. Perhaps your trip has changed or timed out?',
-      'Vi kunne ikkje oppdatere reiseforslaget ditt. Det kan hende reisa har endra seg eller er utdatert.',
-    ),
+    notFoundError: {
+      title: _(
+        'Vi finner ikke reisen',
+        'We cannot find the trip',
+        'Vi finn ikkje reisa',
+      ),
+      description: _(
+        'Dette kan skyldes at lenken har utgått eller at lenketeksten er feil.',
+        'This may be because the link has expired or the link text is incorrect.',
+        'Dette kan skuldast at lenkja har utgått eller at lenketeksten er feil.',
+      ),
+    },
     header: {
       title: _('Reisedetaljer', 'Trip details', 'Reisedetaljar'),
       titleFromTo: ({

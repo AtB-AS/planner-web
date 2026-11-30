@@ -26,8 +26,8 @@ function AssistantDetailsRouting(props: AssistantDetailsRoutingProps) {
 
   return (
     <EmptyMessage
-      title={t(PageText.Assistant.details.errorDefault)}
-      details={t(PageText.Assistant.details.errorDefault)}
+      title={t(PageText.Assistant.details.notFoundError.title)}
+      details={t(PageText.Assistant.details.notFoundError.description)}
     />
   );
 }
