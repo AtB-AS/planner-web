@@ -10,6 +10,7 @@ import {
   type BffTripPattern,
   createBffTripApi,
 } from '@atb/page-modules/assistant/server/bff-trips';
+import { getEnv } from '@atb/utils/env.ts';
 
 type JourneyServiceApi = {
   saveTrip(tripPattern: BffTripPattern): Promise<string>;
@@ -39,9 +40,34 @@ function createJourneyServiceApi(
   };
 }
 
+// Mirrors the journey service in memory for development, and stores trips in
+// memory on the server. They are lost on a restart.
+function createInMemoryJourneyServiceApi(): JourneyServiceApi {
+  const store = globalThis as { devTrips?: Map<string, BffTripPattern> };
+  const trips = (store.devTrips ??= new Map());
+  return {
+    async saveTrip(tripPattern) {
+      const tripId = crypto.randomUUID();
+      trips.set(tripId, tripPattern);
+      return tripId;
+    },
+    async getTrip(tripId) {
+      return trips.get(tripId);
+    },
+  };
+}
+
+const useInMemoryJourneyService =
+  getEnv() === 'dev' && !process.env.JOURNEY_BASE_URL;
+
 const composed = composeClientFactories(
   createExternalClient('http-bff', createBffTripApi),
-  createExternalClient('http-journey', createJourneyServiceApi),
+  createExternalClient(
+    'http-journey',
+    useInMemoryJourneyService
+      ? createInMemoryJourneyServiceApi
+      : createJourneyServiceApi,
+  ),
 );
 export const withTripClient = createWithExternalClientDecorator(composed);
 export const handlerWithTripClient =
