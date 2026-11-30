@@ -1,10 +1,8 @@
 import React from 'react';
 import { getIconForMostCriticalSituationOrNotice } from './utils';
 import { ColorIcon, SizeProps } from '@atb/components/icon';
-import {
-  NoticeFragment,
-  SituationFragment,
-} from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { NoticeFragment } from './journey-gql/notice.generated.ts';
+import { SituationFragment } from './journey-gql/situation.generated.ts';
 import { PageText, useTranslation } from '@atb/translations';
 
 type SituationOrNoticeIconProps = {

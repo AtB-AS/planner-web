@@ -1,7 +1,7 @@
 import type { TransferRisk } from '@atb-as/utils';
 import { z } from 'zod';
 import { searchModeSchema, type SearchTime } from '@atb/modules/search-time';
-import { NoticeFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { NoticeFragment } from '@atb/modules/situations-and-notices/journey-gql/notice.generated.ts';
 import {
   LegFragment,
   TripPatternFragment,

@@ -11,7 +11,7 @@ import {
 } from '@atb/page-modules/departures/journey-gql/departures.generated.ts';
 import { EstimatedCallFragment } from '@atb/page-modules/departures/journey-gql/estimated-calls.generated.ts';
 import { GetStopPlaceQuery } from '@atb/page-modules/departures/journey-gql/stop-place.generated.ts';
-import { SituationFragment } from '../assistant/journey-gql/trip-with-details.generated';
+import { SituationFragment } from '@atb/modules/situations-and-notices/journey-gql/situation.generated';
 import { GeocoderFeature } from '@atb/modules/geocoder';
 
 /**

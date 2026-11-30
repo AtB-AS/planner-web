@@ -3,7 +3,7 @@ import { Notice as GraphQlNotice } from '@atb/modules/graphql-types';
 import { LineData } from './validators';
 import type { LineInput } from '../../types';
 import { filterNotices } from '@atb/modules/situations-and-notices';
-import { NoticeFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated';
+import { NoticeFragment } from '@atb/modules/situations-and-notices/journey-gql/notice.generated';
 import { mapToMapLegs, MapLegType } from '@atb/components/map';
 import {
   LinesDocument,
