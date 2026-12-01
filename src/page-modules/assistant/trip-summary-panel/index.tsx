@@ -11,6 +11,8 @@ import {
 import { PriceSummaryRow } from './price-summary-row';
 import { SummaryRow } from './summary-row';
 import { and } from '@atb/utils/css';
+import { getOrgData } from '@atb/modules/org-data';
+import useMediaQuery from '@atb/utils/user-media-query';
 import style from './trip-summary-panel.module.css';
 
 type Props = {
@@ -20,6 +22,10 @@ type Props = {
 export function TripSummaryPanel(props: Props) {
   const { tripPattern, variant } = props;
   const { t, language } = useTranslation();
+  const { featureConfig } = getOrgData();
+  const isMobile = useMediaQuery('(max-width: 650px)');
+  const hideCompactMap =
+    isMobile && !!featureConfig.disableMapInTripSearchResultsOnMobile;
 
   const mapLegs = tripPattern.legs.flatMap(
     (leg: ExtendedLegType) => leg.mapLegs,
@@ -44,14 +50,16 @@ export function TripSummaryPanel(props: Props) {
       )}
     >
       {variant === 'compact' ? (
-        <Link
-          href={props.detailsHref}
-          className={mapContainerClassName}
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <Map mapLegs={mapLegs} interactive={false} />
-        </Link>
+        !hideCompactMap && (
+          <Link
+            href={props.detailsHref}
+            className={mapContainerClassName}
+            aria-hidden="true"
+            tabIndex={-1}
+          >
+            <Map mapLegs={mapLegs} interactive={false} />
+          </Link>
+        )
       ) : (
         <div className={mapContainerClassName}>
           <Map mapLegs={mapLegs} />

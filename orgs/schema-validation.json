@@ -33,6 +33,12 @@
             },
             "enableShowTripPatternPrice": {
               "type": "boolean"
+            },
+            "disableBoatComboPriceSearch": {
+              "type": "boolean"
+            },
+            "disableMapInTripSearchResultsOnMobile": {
+              "type": "boolean"
             }
           },
           "required": ["enableShowTripPatternPrice"]
