@@ -42,6 +42,7 @@ export type OrgData = {
     forceTheme?: 'light' | 'dark';
     enableShowTripPatternPrice: boolean;
     disableBoatComboPriceSearch?: boolean;
+    disableMapInTripSearchResultsOnMobile?: boolean;
   };
 
   urls: {

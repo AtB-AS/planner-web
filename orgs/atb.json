@@ -14,7 +14,8 @@
 
   "featureConfig": {
     "enableShowTripPatternPrice": true,
-    "disableBoatComboPriceSearch": true
+    "disableBoatComboPriceSearch": true,
+    "disableMapInTripSearchResultsOnMobile": true
   },
 
   "urls": {
