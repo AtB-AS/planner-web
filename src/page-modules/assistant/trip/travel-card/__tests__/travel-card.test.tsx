@@ -173,10 +173,8 @@ describe('trip pattern', function () {
           {
             ...tripPatternWithDetailsFixture.legs[0],
             fromEstimatedCall: {
-              stopPositionInPattern: 0,
-              notices: [],
+              ...tripPatternWithDetailsFixture.legs[0].fromEstimatedCall!,
               cancellation: true,
-              requestStop: false,
             },
           },
         ],

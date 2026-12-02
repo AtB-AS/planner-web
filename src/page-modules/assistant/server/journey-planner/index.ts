@@ -6,7 +6,6 @@ import { filterNotices } from '@atb/modules/situations-and-notices';
 import { NoticeFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated';
 import { mapToMapLegs, MapLegType } from '@atb/components/map';
 import {
-  LineFragment,
   LinesDocument,
   LinesQuery,
   LinesQueryVariables,
@@ -107,7 +106,7 @@ function mapAndFilterNotices(notices: GraphQlNotice[]): NoticeFragment[] {
   return filterNotices(mappedNotices);
 }
 
-function createLinesRecord(lines: LineFragment[]) {
+function createLinesRecord(lines: LinesQuery['lines']) {
   const record: Record<string, string[]> = {};
   for (const line of lines) {
     if (!line.publicCode) continue;

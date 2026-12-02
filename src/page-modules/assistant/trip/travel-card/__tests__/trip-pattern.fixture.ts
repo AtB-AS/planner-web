@@ -1,9 +1,9 @@
 import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
-import { TripPatternWithDetailsFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated';
+import { TripPatternFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated';
 import { Mode } from '@atb/modules/graphql-types/journeyplanner-types_v3.generated.ts';
 import { TransportSubmode } from '@atb/modules/graphql-types';
 
-export const tripPatternFixture: TripPatternWithDetailsFragment = {
+export const tripPatternFixture: TripPatternFragment = {
   expectedStartTime: '2023-01-01T01:00:00+01:00',
   expectedEndTime: '2023-01-01T02:00:00+01:00',
   legs: [
@@ -18,11 +18,16 @@ export const tripPatternFixture: TripPatternWithDetailsFragment = {
       realtime: false,
       transportSubmode: TransportSubmode.RegionalBus,
       line: {
+        id: 'ATB:Line:1',
         publicCode: '1',
         flexibleLineType: undefined,
         notices: [],
       },
       fromEstimatedCall: {
+        aimedDepartureTime: '2023-01-01T01:00:00+01:00',
+        expectedDepartureTime: '2023-01-01T01:00:00+01:00',
+        quay: { publicCode: '1', name: 'From' },
+        situations: [],
         stopPositionInPattern: 0,
         notices: [],
         cancellation: false,
@@ -89,11 +94,16 @@ export const tripPatternWithDetailsFixture: ExtendedTripPatternWithDetailsType =
         mapLegs: [],
         notices: [],
         line: {
+          id: 'ATB:Line:1',
           publicCode: '1',
           flexibleLineType: undefined,
           notices: [],
         },
         fromEstimatedCall: {
+          aimedDepartureTime: '2023-01-01T01:00:00+01:00',
+          expectedDepartureTime: '2023-01-01T01:00:00+01:00',
+          quay: { publicCode: '1', name: 'From' },
+          situations: [],
           stopPositionInPattern: 0,
           notices: [],
           cancellation: false,

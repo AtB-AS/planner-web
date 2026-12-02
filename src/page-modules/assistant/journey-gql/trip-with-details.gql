@@ -1,57 +1,109 @@
-# The fields planner-web reads from trip patterns returned by atb-bff.
-fragment tripPatternWithDetails on TripPattern {
+# Trip patterns from bff: atb-bff/src/service/impl/fragments/journey-gql/
+
+fragment tripPattern on TripPattern {
   expectedStartTime
   expectedEndTime
   duration
   walkDistance
   legs {
-    ...legWithDetails
+    ...leg
   }
 }
 
-fragment tripWithDetailsLine on Line {
-  name
-  publicCode
-  notices {
-    ...notice
-  }
-  flexibleLineType
-}
-
-fragment legWithDetails on Leg {
+fragment leg on Leg {
   id
   mode
   distance
-  transportSubmode
+  duration
   aimedStartTime
   aimedEndTime
-  expectedStartTime
   expectedEndTime
+  expectedStartTime
   realtime
-  duration
   serviceDate
-  rentedBike
-  pointsOnLink {
-    points
-    length
-  }
   line {
-    ...tripWithDetailsLine
+    ...line
+    name
+  }
+  fromEstimatedCall {
+    actualDepartureTime
+    aimedDepartureTime
+    expectedDepartureTime
+    destinationDisplay {
+      frontText
+      via
+    }
+    quay {
+      publicCode
+      name
+    }
+    notices {
+      ...notice
+    }
+    situations {
+      ...situation
+    }
+    stopPositionInPattern
+    cancellation
+    requestStop
+  }
+  toEstimatedCall {
+    actualArrivalTime
+    notices {
+      ...notice
+    }
+    situations {
+      ...situation
+    }
+    stopPositionInPattern
+    cancellation
+    requestStop
+  }
+  situations {
+    ...situation
   }
   fromPlace {
     name
-    latitude
     longitude
+    latitude
     quay {
-      ...quay
+      id
+      publicCode
+      name
+      longitude
+      latitude
+      description
+      stopPlace {
+        ...stopPlace
+      }
+      situations {
+        ...situation
+      }
+      tariffZones {
+        ...tariffZone
+      }
     }
   }
   toPlace {
     name
-    latitude
     longitude
+    latitude
     quay {
-      ...quay
+      id
+      publicCode
+      name
+      longitude
+      latitude
+      description
+      stopPlace {
+        ...stopPlace
+      }
+      situations {
+        ...situation
+      }
+      tariffZones {
+        ...tariffZone
+      }
     }
   }
   serviceJourney {
@@ -65,89 +117,81 @@ fragment legWithDetails on Leg {
       }
     }
   }
-  fromEstimatedCall {
-    stopPositionInPattern
-    notices {
-      ...notice
-    }
-    destinationDisplay {
-      frontText
-      via
-    }
-    cancellation
-    requestStop
-  }
-  toEstimatedCall {
-    stopPositionInPattern
-    notices {
-      ...notice
-    }
-    cancellation
-    requestStop
-  }
   interchangeTo {
-    guaranteed
-    maximumWaitTime
-    staySeated
-    fromServiceJourney {
-      id
-      publicCode
-      line {
-        publicCode
-      }
-    }
-    toServiceJourney {
-      id
-      publicCode
-      line {
-        publicCode
-      }
-    }
+    ...interchange
+  }
+  interchangeFrom {
+    ...interchange
+  }
+  pointsOnLink {
+    points
+    length
   }
   intermediateEstimatedCalls {
+    quay {
+      name
+      id
+      stopPlace {
+        ...stopPlace
+      }
+      tariffZones {
+        id
+      }
+    }
+    date
+    stopPositionInPattern
     aimedDepartureTime
     expectedDepartureTime
     realtime
-    forBoarding
     forAlighting
-    quay {
-      name
-    }
+    forBoarding
     notices {
       ...notice
-    }
-  }
-  situations {
-    ...situation
-  }
-  serviceJourneyEstimatedCalls {
-    aimedDepartureTime
-    expectedDepartureTime
-    actualDepartureTime
-    cancellation
-    quay {
-      name
-    }
-    realtime
-  }
-  bookingArrangements {
-    bookingMethods
-    latestBookingTime
-    bookingNote
-    bookWhen
-    latestBookingTime
-    minimumBookingPeriod
-    bookingContact {
-      contactPerson
-      email
-      url
-      phone
-      furtherDetails
     }
   }
   authority {
     ...authority
   }
+  transportSubmode
+  serviceJourneyEstimatedCalls {
+    actualDepartureTime
+    realtime
+    aimedDepartureTime
+    expectedDepartureTime
+    quay {
+      name
+    }
+    predictionInaccurate
+    cancellation
+  }
+  bookingArrangements {
+    ...bookingArrangement
+  }
+  datedServiceJourney {
+    id
+    estimatedCalls {
+      actualDepartureTime
+      quay {
+        name
+      }
+      predictionInaccurate
+    }
+  }
+  rentedBike
+}
+
+fragment line on Line {
+  id
+  authority {
+    ...authority
+  }
+  publicCode
+  notices {
+    ...notice
+  }
+  transportMode
+  transportSubmode
+  flexibleLineType
 }
 
 fragment authority on Authority {
@@ -157,27 +201,47 @@ fragment authority on Authority {
   fareUrl
 }
 
+fragment bookingArrangement on BookingArrangement {
+  bookingMethods
+  latestBookingTime
+  bookingNote
+  bookWhen
+  latestBookingTime
+  minimumBookingPeriod
+  bookingContact {
+    contactPerson
+    email
+    url
+    phone
+    furtherDetails
+  }
+}
+
+fragment interchange on Interchange {
+  fromServiceJourney {
+    id
+    publicCode
+    line {
+      publicCode
+    }
+  }
+  toServiceJourney {
+    id
+    publicCode
+    line {
+      publicCode
+    }
+  }
+  guaranteed
+  maximumWaitTime
+  staySeated
+}
+
 fragment notice on Notice {
   id
   text
 }
 
-fragment quay on Quay {
-  publicCode
-  name
-  description
-  id
-  stopPlace {
-    id
-  }
-  situations {
-    ...situation
-  }
-  tariffZones {
-    id
-    name
-  }
-}
 fragment situation on PtSituationElement {
   id
   situationNumber
@@ -198,30 +262,34 @@ fragment situation on PtSituationElement {
     ...validityPeriod
   }
   affects {
-    __typename
-    ... on AffectedStopPlace {
-      stopPlace {
-        name
-      }
-      quay {
-        name
-      }
+    ...affects
+  }
+}
+
+fragment affects on Affects {
+  __typename
+  ... on AffectedStopPlace {
+    stopPlace {
+      name
     }
-    ... on AffectedStopPlaceOnServiceJourney {
-      stopPlace {
-        name
-      }
-      quay {
-        name
-      }
+    quay {
+      name
     }
-    ... on AffectedStopPlaceOnLine {
-      stopPlace {
-        name
-      }
-      quay {
-        name
-      }
+  }
+  ... on AffectedStopPlaceOnServiceJourney {
+    stopPlace {
+      name
+    }
+    quay {
+      name
+    }
+  }
+  ... on AffectedStopPlaceOnLine {
+    stopPlace {
+      name
+    }
+    quay {
+      name
     }
   }
 }
@@ -239,4 +307,17 @@ fragment infoLink on infoLink {
 fragment validityPeriod on ValidityPeriod {
   startTime
   endTime
+}
+
+fragment stopPlace on StopPlace {
+  id
+  name
+  latitude
+  longitude
+  transportMode
+}
+
+fragment tariffZone on TariffZone {
+  id
+  name
 }

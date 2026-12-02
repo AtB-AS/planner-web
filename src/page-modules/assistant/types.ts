@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { searchModeSchema, type SearchTime } from '@atb/modules/search-time';
 import { NoticeFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import {
-  LegWithDetailsFragment,
-  TripPatternWithDetailsFragment,
+  LegFragment,
+  TripPatternFragment,
 } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import { MapLegType } from '@atb/components/map';
 import {
@@ -35,7 +35,7 @@ import { GeocoderFeature } from '@atb/modules/geocoder';
  *    };
  * };
  *
- * export type ExtendedLegType = LegWithDetailsFragment & {
+ * export type ExtendedLegType = LegFragment & {
  *    mapLegs: MapLegType[];
  *       notices: NoticeFragment[];
  *    };
@@ -126,7 +126,7 @@ export type TripsType = {
   };
 };
 
-export type ExtendedLegType = LegWithDetailsFragment & {
+export type ExtendedLegType = LegFragment & {
   mapLegs: MapLegType[];
   notices: NoticeFragment[];
   /** When this leg's data was last fetched or refreshed from journey-planner. */
@@ -143,7 +143,7 @@ export type ExtendedLegType = LegWithDetailsFragment & {
 export type TripPatternStatus = 'valid' | 'stale';
 
 export type ExtendedTripPatternWithDetailsType = Omit<
-  TripPatternWithDetailsFragment,
+  TripPatternFragment,
   'legs'
 > & {
   legs: ExtendedLegType[];
@@ -152,8 +152,7 @@ export type ExtendedTripPatternWithDetailsType = Omit<
   aimedStartTime?: string;
   aimedEndTime?: string;
 };
-export type BookingArrangementType =
-  LegWithDetailsFragment['bookingArrangements'];
+export type BookingArrangementType = LegFragment['bookingArrangements'];
 
 const TravellerSchema = z.object({
   id: z.string(),

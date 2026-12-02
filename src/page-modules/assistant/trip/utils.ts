@@ -1,8 +1,5 @@
 import { TransferRisk } from '@atb-as/utils';
-import {
-  LegWithDetailsFragment,
-  QuayFragment,
-} from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { LegFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import {
   ExtendedLegType,
   ExtendedTripPatternWithDetailsType,
@@ -315,7 +312,7 @@ export function shouldShowAimedTime(
   return startTimeDiffers || endTimeDiffers;
 }
 
-export function isLegFlexibleTransport(leg: LegWithDetailsFragment): boolean {
+export function isLegFlexibleTransport(leg: LegFragment): boolean {
   return !!leg.line?.flexibleLineType;
 }
 
@@ -340,8 +337,8 @@ function significantWaitTime(seconds: number) {
 }
 
 function isSignificantFootLegWalkOrWaitTime(
-  leg: LegWithDetailsFragment,
-  nextLeg?: LegWithDetailsFragment,
+  leg: LegFragment,
+  nextLeg?: LegFragment,
 ) {
   if (leg.mode !== 'foot') return true;
 
@@ -357,7 +354,7 @@ function isSignificantFootLegWalkOrWaitTime(
 
 export function getQuayOrPlaceName(
   t: TranslateFunction,
-  quay?: QuayFragment,
+  quay?: LegFragment['fromPlace']['quay'],
   name?: string,
 ): string | undefined {
   if (!quay) return name;
@@ -366,7 +363,7 @@ export function getQuayOrPlaceName(
   return `${quay.name}${prefix ? prefix : ' '}${quay.publicCode}`;
 }
 
-function isSignificantDifference(leg: LegWithDetailsFragment) {
+function isSignificantDifference(leg: LegFragment) {
   return (
     getTimeRepresentationType({
       missingRealTime: !leg.realtime,
@@ -383,7 +380,7 @@ function getTripPatternBookingsRequiredCount(
   return tripPattern?.legs?.filter((leg) => getLegRequiresBooking(leg)).length;
 }
 
-function getLegRequiresBooking(leg: LegWithDetailsFragment): boolean {
+function getLegRequiresBooking(leg: LegFragment): boolean {
   return isLegFlexibleTransport(leg);
 }
 

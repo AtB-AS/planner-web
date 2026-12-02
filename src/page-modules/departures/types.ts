@@ -4,7 +4,7 @@ import {
   ServiceJourneyWithEstimatedCallsQuery,
 } from '@atb/page-modules/departures/journey-gql/service-journey-with-estimated-calls.generated.ts';
 import { MapLegType } from '@atb/components/map';
-import { StopPlaceFragment } from '@atb/page-modules/departures/journey-gql/nearest-stop-places.generated';
+import { NearestStopPlaceFragment } from '@atb/page-modules/departures/journey-gql/nearest-stop-places.generated';
 import {
   DepartureQuayFragment,
   StopPlaceQuayDeparturesQuery,
@@ -34,7 +34,7 @@ import { GeocoderFeature } from '@atb/modules/geocoder';
  *   };
  *
  * export type NearestStopPlaceType = {
- *   stopPlace: StopPlaceFragment & { situations: SituationFragment[] };
+ *   stopPlace: NearestStopPlaceFragment & { situations: SituationFragment[] };
  *   distance?: number;
  * };
  */
@@ -63,7 +63,7 @@ export type ServiceJourneyType =
   };
 
 export type NearestStopPlaceType = {
-  stopPlace: StopPlaceFragment & { situations: SituationFragment[] };
+  stopPlace: NearestStopPlaceFragment & { situations: SituationFragment[] };
   distance?: number;
 };
 
