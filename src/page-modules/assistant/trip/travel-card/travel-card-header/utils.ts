@@ -1,12 +1,12 @@
 import { capitalize } from 'lodash';
-import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { Language, TranslateFunction } from '@atb/translations';
 import dictionary from '@atb/translations/dictionary.ts';
 import { daysBetween, formatToSimpleDate } from '@atb/utils/date';
 import { getQuayOrPlaceName } from '../../utils.ts';
 
 export function getTripFromToNames(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
   t: TranslateFunction,
 ) {
   const firstLeg = tripPattern.legs[0];

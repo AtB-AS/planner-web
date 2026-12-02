@@ -114,7 +114,7 @@ export type NonTransitTripType = {
   mode: Mode;
   rentedBike: boolean;
   duration: number;
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
 };
 
 // Extend GraphQL-types with convencience properties
@@ -122,7 +122,7 @@ export type TripsType = {
   trip: {
     nextPageCursor?: string | null;
     previousPageCursor?: string | null;
-    tripPatterns: ExtendedTripPatternWithDetailsType[];
+    tripPatterns: ExtendedTripPatternType[];
   };
 };
 
@@ -142,10 +142,7 @@ export type ExtendedLegType = LegFragment & {
  */
 export type TripPatternStatus = 'valid' | 'stale';
 
-export type ExtendedTripPatternWithDetailsType = Omit<
-  TripPatternFragment,
-  'legs'
-> & {
+export type ExtendedTripPatternType = Omit<TripPatternFragment, 'legs'> & {
   legs: ExtendedLegType[];
   status?: TripPatternStatus;
   transferRisk?: TransferRisk;

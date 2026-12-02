@@ -7,7 +7,7 @@ import {
 } from '@atb/modules/graphql-types/journeyplanner-types_v3.generated.ts';
 import type {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
   FromToTripQuery,
   NonTransitTripData,
   NonTransitTripInput,
@@ -32,10 +32,7 @@ const DEFAULT_JOURNEY_CONFIG = {
 /**
  * A trip pattern in the format atb-bff returns and the journey service stores.
  */
-export type BffTripPattern = Omit<
-  ExtendedTripPatternWithDetailsType,
-  'legs'
-> & {
+export type BffTripPattern = Omit<ExtendedTripPatternType, 'legs'> & {
   legs: Omit<ExtendedLegType, 'mapLegs' | 'notices'>[];
 };
 
@@ -43,8 +40,8 @@ export type BffTripApi = {
   trip(input: TripInput): Promise<TripsType>;
   nonTransitTrips(input: NonTransitTripInput): Promise<NonTransitTripData>;
   refreshSingleTrip(
-    tripPattern: ExtendedTripPatternWithDetailsType,
-  ): Promise<ExtendedTripPatternWithDetailsType>;
+    tripPattern: ExtendedTripPatternType,
+  ): Promise<ExtendedTripPatternType>;
 };
 
 export function createBffTripApi(
@@ -156,7 +153,7 @@ export function createBffTripApi(
  */
 export function toExtendedTripPattern(
   tripPattern: BffTripPattern,
-): ExtendedTripPatternWithDetailsType {
+): ExtendedTripPatternType {
   const now = new Date().toISOString();
   return {
     ...tripPattern,
@@ -169,7 +166,7 @@ export function toExtendedTripPattern(
  * service rejects unknown fields.
  */
 export function toBffTripPattern(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): BffTripPattern {
   return {
     ...tripPattern,

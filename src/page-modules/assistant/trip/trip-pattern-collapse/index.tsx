@@ -5,7 +5,7 @@ import { useInView } from 'react-intersection-observer';
 import { PageText, useTranslation } from '@atb/translations';
 import style from './trip-pattern-collapse.module.css';
 import { MonoIcon } from '@atb/components/icon';
-import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { useRefreshedTripPattern } from '@atb/page-modules/assistant/client';
 import { Button } from '@atb/components/button';
 import TripSection from '@atb/page-modules/assistant/details/trip-section';
@@ -19,7 +19,7 @@ import { useOpenTrip } from '@atb/page-modules/journey/use-open-trip';
 const ANIMATION_DURATION = 0.2;
 
 type Props = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
   delay: number;
   index: number;
   testId?: string;

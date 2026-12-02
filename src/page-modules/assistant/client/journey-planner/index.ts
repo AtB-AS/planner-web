@@ -1,5 +1,5 @@
 import {
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
   NonTransitTripData,
   TripQuery,
   FromToTripQuery,
@@ -121,10 +121,10 @@ const TRIP_REFRESH_DEDUPE_MS = 30000;
  * refreshes, so polling does not churn the cache key.
  */
 export function useRefreshedTripPattern(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
   shouldFetch: boolean,
 ) {
-  const { data, error, isLoading } = useSWR<ExtendedTripPatternWithDetailsType>(
+  const { data, error, isLoading } = useSWR<ExtendedTripPatternType>(
     shouldFetch ? ['/api/assistant/refresh-trip', tripPattern] : null,
     swrPostFetcher,
     {

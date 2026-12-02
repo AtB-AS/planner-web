@@ -2,7 +2,7 @@ import style from './travel-card-header.module.css';
 import { Typo } from '@atb/components/typography';
 import { useTranslation, PageText } from '@atb/translations';
 import { formatToClock, formatTripDuration, isInPast } from '@atb/utils/date';
-import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { StatusText } from './status-text';
 import ScreenReaderOnly from '@atb/components/screen-reader-only';
 import { getDayPrefixedStartLabel, getTripFromToNames } from './utils';
@@ -15,7 +15,7 @@ import {
 import { and } from '@atb/utils/css';
 
 type Props = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
   size?: 'standard' | 'large';
   includeFromToInfo?: boolean;
   includeDayInfo?: boolean;

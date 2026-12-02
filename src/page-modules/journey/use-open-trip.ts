@@ -1,5 +1,5 @@
 import { swrPostFetcher } from '@atb/modules/api-browser';
-import type { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import type { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 
@@ -11,7 +11,7 @@ export function useOpenTrip() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
-  async function openTrip(tripPattern: ExtendedTripPatternWithDetailsType) {
+  async function openTrip(tripPattern: ExtendedTripPatternType) {
     setIsLoading(true);
     try {
       const { tripId } = await swrPostFetcher(['/api/trip', { tripPattern }]);

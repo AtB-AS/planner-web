@@ -5,7 +5,7 @@ import { secondsBetween, secondsToDurationShort } from '@atb/utils/date';
 import { humanizeDistance } from '@atb/utils/distance';
 import {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
 } from '@atb/page-modules/assistant';
 import { PriceSummaryRow } from './price-summary-row';
 import { SummaryRow } from './summary-row';
@@ -15,7 +15,7 @@ import useMediaQuery from '@atb/utils/user-media-query';
 import style from './trip-summary-panel.module.css';
 
 type Props = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
 } & (
   | { variant: 'expanded' }
   | { variant: 'compact'; onDetailsClick: () => void }

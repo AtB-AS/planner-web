@@ -2,7 +2,7 @@ import { TransferRisk } from '@atb-as/utils';
 import { LegFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
 } from '@atb/page-modules/assistant';
 import {
   formatToClock,
@@ -25,7 +25,7 @@ import { isDefined } from '@atb/utils/presence';
 import { onlyUniques } from '@atb/utils/only-uniques';
 
 export const tripSummary = (
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
   t: TranslateFunction,
   language: Language,
   listPosition: number,
@@ -233,7 +233,7 @@ export type StatusConfig = {
 };
 
 export function getTripPatternStatus(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): TripPatternStatusType | undefined {
   if (tripPattern.legs.some((leg) => leg.fromEstimatedCall?.cancellation))
     return 'cancelled';
@@ -286,9 +286,7 @@ export function getStatusConfig(
 
 const DEFAULT_THRESHOLD_AIMED_EXPECTED_IN_SECONDS = 60;
 
-export function getTripPatternAimedTimes(
-  tripPattern: ExtendedTripPatternWithDetailsType,
-) {
+export function getTripPatternAimedTimes(tripPattern: ExtendedTripPatternType) {
   return {
     aimedStartTime:
       tripPattern.aimedStartTime ?? tripPattern.legs[0]?.aimedStartTime,
@@ -299,7 +297,7 @@ export function getTripPatternAimedTimes(
 }
 
 export function shouldShowAimedTime(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): boolean {
   const { aimedStartTime, aimedEndTime } =
     getTripPatternAimedTimes(tripPattern);
@@ -317,7 +315,7 @@ export function isLegFlexibleTransport(leg: LegFragment): boolean {
 }
 
 export function getFilteredLegsByWalkOrWaitTime(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): ExtendedLegType[] {
   const legs = tripPattern.legs;
   return legs.filter((leg, i) =>
@@ -375,7 +373,7 @@ function isSignificantDifference(leg: LegFragment) {
 }
 
 function getTripPatternBookingsRequiredCount(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): number {
   return tripPattern?.legs?.filter((leg) => getLegRequiresBooking(leg)).length;
 }

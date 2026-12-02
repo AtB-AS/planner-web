@@ -1,6 +1,6 @@
 import { tryResult } from '@atb/modules/api-server';
 import {
-  type ExtendedTripPatternWithDetailsType,
+  type ExtendedTripPatternType,
   RefreshTripRequestBodySchema,
 } from '@atb/page-modules/assistant';
 import { toBffTripPattern } from '@atb/page-modules/assistant/server/bff-trips';
@@ -20,8 +20,7 @@ export default handlerWithTripClient<{ tripId: string }>({
         throw new ApiError(400, bodyRes.error.message);
       }
 
-      const tripPattern = bodyRes.data
-        .tripPattern as ExtendedTripPatternWithDetailsType;
+      const tripPattern = bodyRes.data.tripPattern as ExtendedTripPatternType;
       return ok({
         tripId: await client.saveTrip(toBffTripPattern(tripPattern)),
       });
