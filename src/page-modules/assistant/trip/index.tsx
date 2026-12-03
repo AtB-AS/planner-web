@@ -158,15 +158,17 @@ export default function Trip({ tripQuery, fallback }: TripProps) {
         })}
       </div>
 
-      <Button
-        className={style.fetchButton}
-        onClick={loadMore}
-        mode="secondary"
-        radiusSize="circular"
-        title={t(PageText.Assistant.trip.fetchMore)}
-        state={isLoadingMore ? 'loading' : undefined}
-        testID="loadMoreButton"
-      />
+      {loadMore && (
+        <Button
+          className={style.fetchButton}
+          onClick={loadMore}
+          mode="secondary"
+          radiusSize="circular"
+          title={t(PageText.Assistant.trip.fetchMore)}
+          state={isLoadingMore ? 'loading' : undefined}
+          testID="loadMoreButton"
+        />
+      )}
     </>
   );
 }
