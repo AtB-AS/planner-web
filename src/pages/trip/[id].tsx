@@ -70,7 +70,10 @@ export const getServerSideProps = withAccessLogging(
 
         const tripPattern = await client
           .refreshSingleTrip(toExtendedTripPattern(storedTrip))
-          .catch(() => undefined);
+          .catch(() => ({
+            ...toExtendedTripPattern(storedTrip),
+            status: 'stale' as const,
+          }));
 
         if (!tripPattern) {
           return {
