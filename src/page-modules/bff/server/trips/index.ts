@@ -1,6 +1,10 @@
 import { HttpRequester } from '@atb/modules/api-server';
 import type { GeocoderFeature } from '@atb/modules/geocoder';
 import { getOrgData } from '@atb/modules/org-data';
+import { Notice as GraphQlNotice } from '@atb/modules/graphql-types';
+import { filterNotices } from '@atb/modules/situations-and-notices';
+import { NoticeFragment } from '@atb/modules/situations-and-notices/journey-gql/notice.generated';
+import { mapToMapLegs, MapLegType } from '@atb/components/map';
 import {
   Mode,
   StreetMode,
@@ -13,12 +17,11 @@ import type {
   NonTransitTripInput,
   TripInput,
   TripsType,
-} from '../../types';
-import { extendLeg } from '../journey-planner';
+} from '@atb/page-modules/assistant/types';
 import {
   addAssistantTripToCache,
   getAssistantTripIfCached,
-} from '../trip-cache';
+} from './trip-cache';
 
 const { journeyApiConfigurations } = getOrgData();
 
@@ -159,6 +162,74 @@ export function toExtendedTripPattern(
     ...tripPattern,
     legs: tripPattern.legs.map((leg) => extendLeg(leg, leg.refreshedAt ?? now)),
   };
+}
+
+type ExtendableLeg = {
+  mode: Mode;
+  transportSubmode?: Parameters<typeof mapToMapLegs>[2];
+  pointsOnLink?: Parameters<typeof mapToMapLegs>[0] | null;
+  fromPlace?: Parameters<typeof mapToMapLegs>[3];
+  toPlace?: Parameters<typeof mapToMapLegs>[4];
+  line?: {
+    notices?: GraphQlNotice[] | null;
+    flexibleLineType?: string | null;
+  } | null;
+  serviceJourney?: {
+    notices?: GraphQlNotice[] | null;
+    journeyPattern?: { notices?: GraphQlNotice[] | null } | null;
+  } | null;
+  fromEstimatedCall?: { notices?: GraphQlNotice[] | null } | null;
+  toEstimatedCall?: { notices?: GraphQlNotice[] | null } | null;
+};
+
+/**
+ * Extends a GraphQL leg with the convenience properties used by the client:
+ * mapLegs for map rendering, filtered notices, and the refreshedAt timestamp
+ * used to determine staleness when refreshing a trip.
+ */
+function extendLeg<T extends ExtendableLeg>(
+  leg: T,
+  refreshedAt: string,
+): T & {
+  mapLegs: MapLegType[];
+  notices: NoticeFragment[];
+  refreshedAt: string;
+} {
+  return {
+    ...leg,
+    mapLegs: leg.pointsOnLink?.points
+      ? mapToMapLegs(
+          leg.pointsOnLink,
+          leg.mode,
+          leg.transportSubmode,
+          leg.fromPlace,
+          leg.toPlace,
+          !!leg.line?.flexibleLineType,
+        )
+      : [],
+    notices: mapAndFilterNotices([
+      ...(leg.line?.notices ?? []),
+      ...(leg.serviceJourney?.notices ?? []),
+      ...(leg.serviceJourney?.journeyPattern?.notices ?? []),
+      ...(leg.fromEstimatedCall?.notices ?? []),
+      ...(leg.toEstimatedCall?.notices ?? []),
+    ]),
+    refreshedAt,
+  };
+}
+
+function mapAndFilterNotices(notices: GraphQlNotice[]): NoticeFragment[] {
+  const mappedNotices = notices
+    .map((notice) => {
+      if (!notice) return;
+      return {
+        id: notice.id,
+        text: notice.text,
+      };
+    })
+    .filter((n) => n) as NoticeFragment[];
+
+  return filterNotices(mappedNotices);
 }
 
 /**

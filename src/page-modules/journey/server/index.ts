@@ -9,7 +9,7 @@ import {
 import {
   type BffTripPattern,
   createBffTripApi,
-} from '@atb/page-modules/assistant/server/bff-trips';
+} from '@atb/page-modules/bff/server/trips';
 import { getEnv } from '@atb/utils/env.ts';
 
 type JourneyServiceApi = {

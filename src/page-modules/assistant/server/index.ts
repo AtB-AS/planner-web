@@ -5,7 +5,7 @@ import {
   createWithExternalClientDecoratorForHttpHandlers,
 } from '@atb/modules/api-server';
 import { createJourneyApi } from './journey-planner';
-import { createBffTripApi } from './bff-trips';
+import { createBffTripApi } from '@atb/page-modules/bff/server/trips';
 import { createBffGeocoderApi } from '@atb/page-modules/bff/server/geocoder';
 import { createSalesSearchApi } from '@atb/page-modules/sales/server/search';
 

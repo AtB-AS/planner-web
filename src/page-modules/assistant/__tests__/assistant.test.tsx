@@ -3,7 +3,7 @@ import mockRouter from 'next-router-mock';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ExternalClient } from '@atb/modules/api-server';
 import { JourneyPlannerApi } from '../server/journey-planner';
-import { BffTripApi } from '../server/bff-trips';
+import { BffTripApi } from '@atb/page-modules/bff/server/trips';
 import {
   AssistantContentProps,
   getServerSideProps,
@@ -22,7 +22,7 @@ import {
 import {
   addAssistantTripToCache,
   getAssistantTripIfCached,
-} from '../server/trip-cache';
+} from '@atb/page-modules/bff/server/trips/trip-cache';
 import { FromToTripQuery } from '../types';
 import { GlobalMessageContextProvider } from '@atb/modules/global-messages';
 import { BffGeocoderApi } from '@atb/page-modules/bff/server/geocoder';
