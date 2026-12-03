@@ -251,6 +251,11 @@ const AssistantInternal = {
       bikeRental: _('Bysykkel', 'City bike', 'Bysykkel'),
       unknown: _('Ukjent', 'Unknown', 'Ukjent'),
     },
+    openTripError: _(
+      'Kunne ikke åpne reisen. Prøv på nytt.',
+      'Could not open the trip. Please try again.',
+      'Kunne ikkje opne reisa. Prøv på nytt.',
+    ),
     tripSummary: {
       header: {
         title: (mode: string, placeName: string) =>

@@ -15,6 +15,7 @@ import { TripSummaryPanel } from '@atb/page-modules/assistant/trip-summary-panel
 import TravelCard from '@atb/page-modules/assistant/trip/travel-card';
 import { tripSummary } from '../utils.ts';
 import { useOpenTrip } from '@atb/page-modules/journey/use-open-trip';
+import { MessageBox } from '@atb/components/message-box';
 
 const ANIMATION_DURATION = 0.2;
 
@@ -48,7 +49,11 @@ export default function TripPatternCollapse({
     isOpen,
   );
 
-  const { openTrip, isLoading: isOpeningTrip } = useOpenTrip();
+  const {
+    openTrip,
+    isLoading: isOpeningTrip,
+    isError: isOpenTripError,
+  } = useOpenTrip();
   const openDetails = () => openTrip(displayTripPattern);
 
   return (
@@ -122,6 +127,12 @@ export default function TripPatternCollapse({
                   variant="compact"
                   onDetailsClick={openDetails}
                 />
+                {isOpenTripError && (
+                  <MessageBox
+                    type="error"
+                    message={t(PageText.Assistant.trip.openTripError)}
+                  />
+                )}
                 <Button
                   onClick={openDetails}
                   state={isOpeningTrip ? 'loading' : 'none'}
