@@ -149,7 +149,11 @@ const AssistantInternal = {
         unknownPlace: _('ukjent', 'unknown', 'ukjend'),
       },
       quayPublicCodePrefix: _('', '', ''),
-      details: _('Flere detaljer', 'More details', 'Fleire detaljar'),
+      details: _(
+        'Åpne reiseforslag',
+        'Open trip suggestion',
+        'Opne reiseforslag',
+      ),
       userType: (userType: Traveller['userType']) => {
         switch (userType) {
           case 'ANYONE':
@@ -252,9 +256,9 @@ const AssistantInternal = {
       unknown: _('Ukjent', 'Unknown', 'Ukjent'),
     },
     openTripError: _(
-      'Kunne ikke åpne reisen. Prøv på nytt.',
-      'Could not open the trip. Please try again.',
-      'Kunne ikkje opne reisa. Prøv på nytt.',
+      'Kunne ikke åpne reiseforslag. Prøv på nytt.',
+      'Could not open the trip suggestion. Please try again.',
+      'Kunne ikkje opne reiseforslag. Prøv på nytt.',
     ),
     tripSummary: {
       header: {
