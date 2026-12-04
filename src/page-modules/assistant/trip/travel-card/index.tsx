@@ -1,5 +1,5 @@
 import { TravelCardHeader } from './travel-card-header';
-import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { TravelCardLegs } from '@atb/page-modules/assistant/trip/travel-card/travel-card-legs';
 import { Button } from '@atb/components/button';
 import { PageText, useTranslation } from '@atb/translations';
@@ -8,7 +8,7 @@ import { MonoIcon } from '@atb/components/icon';
 import { andIf } from '@atb/utils/css.ts';
 
 type TravelCardProps = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
   isOpen: boolean;
   onClick?: () => void;
 };
