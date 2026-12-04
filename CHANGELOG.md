@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.0](https://github.com/AtB-AS/planner-web/compare/v3.32.0...v3.33.0) (2026-12-04)
+
+
+### Features
+
+* **atb-contact:** departureInFeeComplaint ([#871](https://github.com/AtB-AS/planner-web/issues/871)) ([6ff44b2](https://github.com/AtB-AS/planner-web/commit/6ff44b24d00db3919d0902f10c87a4c740d468eb))
+
 ## [3.32.0](https://github.com/AtB-AS/planner-web/compare/v3.31.0...v3.32.0) (2026-12-01)
 
 
