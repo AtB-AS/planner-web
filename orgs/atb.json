@@ -28,8 +28,8 @@
     },
 
     "supportUrl": {
-      "default": "https://atb.no/kundeservice/",
-      "en-US": "https://www.atb.no/en/customer-service/"
+      "default": "https://reise.atb.no/contact",
+      "en-US": "https://reise.atb.no/contact"
     },
     "facebookLink": "https://www.facebook.com/atb.no/",
     "instagramLink": "https://www.instagram.com/atb_no/",
