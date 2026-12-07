@@ -3,8 +3,6 @@ import { getOrgData } from '@atb/modules/org-data';
 import { Language } from '@atb/translations';
 import { appLanguages, DEFAULT_LANGUAGE } from '@atb/translations/commons';
 import { initLobot } from '@leile/lobo-t';
-import detectNearestBrowserLocale from 'detect-nearest-browser-locale';
-import detectNearestLocale from 'detect-nearest-locale';
 import {
   createContext,
   PropsWithChildren,
@@ -96,8 +94,28 @@ export function useLanguageSettings() {
 export function getLocalesFromAcceptLanguage(headerStr: string) {
   const preferred =
     headerStr?.split(',').map((type) => type.split(';')[0].trim()) ?? [];
-  const selected = detectNearestLocale(languages, preferred);
-  return mapLanguageStringToEnum(selected);
+  return detectLanguage(preferred);
+}
+
+const baseTag = (tag: string) => tag.toLowerCase().split('-')[0];
+
+// nb and nn are Norwegian; fall back to 'no' when they aren't supported directly.
+const NORWEGIAN_TAGS = ['nb', 'nn'];
+
+/**
+ * Returns the first preferred language we support, in the user's order.
+ * Matches the exact tag first, then the base language (en → en-US).
+ */
+function detectLanguage(preferred: readonly string[]): Language {
+  for (const tag of preferred) {
+    const base = baseTag(tag);
+    const match =
+      languages.find((l) => l.toLowerCase() === tag.toLowerCase()) ??
+      languages.find((l) => baseTag(l) === base) ??
+      (NORWEGIAN_TAGS.includes(base) ? Language.Norwegian : undefined);
+    if (match) return match;
+  }
+  return DEFAULT_LANGUAGE;
 }
 
 // Get language from browser, if in browser environment.
@@ -113,10 +131,13 @@ function usePreferredBrowserLanguage(onServerside: Language) {
   useEffect(
     function () {
       if (typeof window === 'undefined') return;
-      const defaultLocale = detectNearestBrowserLocale(languages);
-      const selectedLanguage = mapLanguageStringToEnum(defaultLocale);
-
-      setPreferredLanguage(selectedLanguage);
+      setPreferredLanguage(
+        detectLanguage(
+          navigator.languages?.length
+            ? navigator.languages
+            : [navigator.language],
+        ),
+      );
     },
     [deps],
   );
