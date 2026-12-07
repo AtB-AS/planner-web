@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.33.1](https://github.com/AtB-AS/planner-web/compare/v3.33.0...v3.33.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* correct 'language' typo in browser language detection ([#874](https://github.com/AtB-AS/planner-web/issues/874)) ([581289e](https://github.com/AtB-AS/planner-web/commit/581289eceaa9d01039a39e41263b86a56b2e7c86))
+* pick preferred language in browser order, treat nb/nn as Norwegian ([#876](https://github.com/AtB-AS/planner-web/issues/876)) ([f5fdefc](https://github.com/AtB-AS/planner-web/commit/f5fdefc21075d6c919820c2e6157997257010174))
+
 ## [3.33.0](https://github.com/AtB-AS/planner-web/compare/v3.32.0...v3.33.0) (2026-12-04)
 
 
