@@ -106,7 +106,7 @@ function usePreferredBrowserLanguage(onServerside: Language) {
     useState<Language>(onServerside);
 
   const deps =
-    typeof window !== 'undefined' && 'lanuage' in window.navigator
+    typeof window !== 'undefined' && 'language' in window.navigator
       ? navigator.language
       : '';
 
