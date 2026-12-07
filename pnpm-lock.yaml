@@ -95,12 +95,6 @@ importers:
       date-fns:
         specifier: ^4.1.0
         version: 4.4.0
-      detect-nearest-browser-locale:
-        specifier: ^19.0.0
-        version: 19.0.0
-      detect-nearest-locale:
-        specifier: ^1.0.1
-        version: 1.0.1
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
