@@ -6,7 +6,7 @@ import {
 import { isLineFlexibleTransport } from '@atb/modules/flexible';
 import {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
 } from '@atb/page-modules/assistant';
 import {
   getMostCriticalStatus,
@@ -24,7 +24,7 @@ import { MonoIcon } from '@atb/components/icon';
 import { PageText, useTranslation } from '@atb/translations';
 
 type Props = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
 };
 
 export function TravelCardLegs({ tripPattern }: Props) {

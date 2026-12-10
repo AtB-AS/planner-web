@@ -1,11 +1,10 @@
 import type { TransferRisk } from '@atb-as/utils';
 import { z } from 'zod';
 import { searchModeSchema, type SearchTime } from '@atb/modules/search-time';
-import { NoticeFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { NoticeFragment } from '@atb/modules/situations-and-notices/journey-gql/notice.generated.ts';
 import {
-  LegWithDetailsFragment,
-  TripPatternWithDetailsFragment,
-  TripsWithDetailsQuery,
+  LegFragment,
+  TripPatternFragment,
 } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import { MapLegType } from '@atb/components/map';
 import {
@@ -36,7 +35,7 @@ import { GeocoderFeature } from '@atb/modules/geocoder';
  *    };
  * };
  *
- * export type ExtendedLegType = LegWithDetailsFragment & {
+ * export type ExtendedLegType = LegFragment & {
  *    mapLegs: MapLegType[];
  *       notices: NoticeFragment[];
  *    };
@@ -102,7 +101,7 @@ export type NonTransitTripInput = {
 };
 
 export type NonTransitTripData = {
-  cycleTrip?: NonTransitTripType;
+  bicycleTrip?: NonTransitTripType;
   footTrip?: NonTransitTripType;
   bikeRentalTrip?: NonTransitTripType;
 };
@@ -115,20 +114,19 @@ export type NonTransitTripType = {
   mode: Mode;
   rentedBike: boolean;
   duration: number;
-  compressedQuery: string;
+  tripPattern: ExtendedTripPatternType;
 };
 
 // Extend GraphQL-types with convencience properties
-export type ExtendedTripPatternType = TripPatternWithDetailsFragment & {
-  compressedQuery: string;
-};
-export type TripsType = TripsWithDetailsQuery & {
+export type TripsType = {
   trip: {
-    tripPatterns: ExtendedTripPatternWithDetailsType[];
+    nextPageCursor?: string | null;
+    previousPageCursor?: string | null;
+    tripPatterns: ExtendedTripPatternType[];
   };
 };
 
-export type ExtendedLegType = LegWithDetailsFragment & {
+export type ExtendedLegType = LegFragment & {
   mapLegs: MapLegType[];
   notices: NoticeFragment[];
   /** When this leg's data was last fetched or refreshed from journey-planner. */
@@ -144,25 +142,14 @@ export type ExtendedLegType = LegWithDetailsFragment & {
  */
 export type TripPatternStatus = 'valid' | 'stale';
 
-export type ExtendedTripPatternWithDetailsType = Omit<
-  TripPatternWithDetailsFragment,
-  'legs'
-> & {
-  compressedQuery: string;
+export type ExtendedTripPatternType = Omit<TripPatternFragment, 'legs'> & {
   legs: ExtendedLegType[];
   status?: TripPatternStatus;
   transferRisk?: TransferRisk;
   aimedStartTime?: string;
   aimedEndTime?: string;
 };
-export type TripWithDetailsType = TripsWithDetailsQuery & {
-  trip: {
-    tripPatterns: ExtendedTripPatternWithDetailsType[];
-  };
-};
-
-export type BookingArrangementType =
-  TripWithDetailsType['trip']['tripPatterns'][number]['legs'][number]['bookingArrangements'];
+export type BookingArrangementType = LegFragment['bookingArrangements'];
 
 const TravellerSchema = z.object({
   id: z.string(),
@@ -194,7 +181,6 @@ const RefreshTripLegStubSchema = z.looseObject({
 });
 
 export const RefreshTripRequestBodySchema = z.looseObject({
-  compressedQuery: z.string(),
   expectedStartTime: z.string(),
   expectedEndTime: z.string(),
   legs: z.array(RefreshTripLegStubSchema).min(1),

@@ -3,13 +3,13 @@ import dictionary from '@atb/translations/dictionary';
 import { MonoIcon } from '@atb/components/icon';
 import style from './details.module.css';
 import { Button } from '@atb/components/button';
-import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { TravelCardHeader } from '@atb/page-modules/assistant/trip/travel-card/travel-card-header';
 import { AssistantDetailsBody } from '@atb/page-modules/assistant/details-body';
 import { useGoBack } from '@atb/utils/use-go-back';
 
 export type AssistantDetailsProps = {
-  tripPatterns: ExtendedTripPatternWithDetailsType[];
+  tripPatterns: ExtendedTripPatternType[];
 };
 
 export function AssistantDetails({ tripPatterns }: AssistantDetailsProps) {

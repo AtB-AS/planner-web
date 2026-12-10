@@ -1,10 +1,6 @@
 query Lines($authorities: [String]) {
   lines(authorities: $authorities) {
-    ...line
+    id
+    publicCode
   }
-}
-
-fragment line on Line {
-  id
-  publicCode
 }
