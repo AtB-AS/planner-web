@@ -54,7 +54,10 @@ export default function TripPatternCollapse({
     isLoading: isOpeningTrip,
     isError: isOpenTripError,
   } = useOpenTrip();
-  const openDetails = () => openTrip(displayTripPattern);
+
+  // Use the signed trip pattern from the initial trip search for storage.
+  // The singleTrip endpoint doesn't sign trip patterns.
+  const openDetails = () => openTrip(tripPattern);
 
   return (
     <div ref={ref} className={style.collapseContainer}>

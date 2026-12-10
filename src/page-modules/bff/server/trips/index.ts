@@ -157,10 +157,9 @@ export function createBffTripApi(
 export function toExtendedTripPattern(
   tripPattern: BffTripPattern,
 ): ExtendedTripPatternType {
-  const now = new Date().toISOString();
   return {
     ...tripPattern,
-    legs: tripPattern.legs.map((leg) => extendLeg(leg, leg.refreshedAt ?? now)),
+    legs: tripPattern.legs.map(extendLeg),
   };
 }
 
@@ -184,16 +183,13 @@ type ExtendableLeg = {
 
 /**
  * Extends a GraphQL leg with the convenience properties used by the client:
- * mapLegs for map rendering, filtered notices, and the refreshedAt timestamp
- * used to determine staleness when refreshing a trip.
+ * mapLegs for map rendering and filtered notices.
  */
 function extendLeg<T extends ExtendableLeg>(
   leg: T,
-  refreshedAt: string,
 ): T & {
   mapLegs: MapLegType[];
   notices: NoticeFragment[];
-  refreshedAt: string;
 } {
   return {
     ...leg,
@@ -214,7 +210,6 @@ function extendLeg<T extends ExtendableLeg>(
       ...(leg.fromEstimatedCall?.notices ?? []),
       ...(leg.toEstimatedCall?.notices ?? []),
     ]),
-    refreshedAt,
   };
 }
 
@@ -233,8 +228,8 @@ function mapAndFilterNotices(notices: GraphQlNotice[]): NoticeFragment[] {
 }
 
 /**
- * Removes the fields added by `toExtendedTripPattern`, since the journey
- * service rejects unknown fields.
+ * Removes the fields added by `toExtendedTripPattern`. The journey service
+ * only stores a trip pattern identical to the one atb-bff signed.
  */
 export function toBffTripPattern(
   tripPattern: ExtendedTripPatternType,
