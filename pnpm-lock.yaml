@@ -57,8 +57,8 @@ importers:
         specifier: ^1.2.1
         version: 1.2.1
       '@mrfylke/contact-form':
-        specifier: ^0.2.4
-        version: 0.2.4(@atb-as/theme@16.5.0)(@atb-as/token@0.0.4(@atb-as/theme@16.5.0)(postcss@8.5.15))(@internationalized/date@3.12.4)(@types/react@19.1.10)(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(lodash@4.18.1)(next@15.5.28(@babel/core@7.29.7)(@playwright/test@1.60.0)(@types/node@24.2.1)(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-aria-components@1.22.1(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)(swr@2.4.1(react@19.1.4))(uuid@11.1.1)
+        specifier: ^0.2.5
+        version: 0.2.5(@atb-as/theme@16.5.0)(@atb-as/token@0.0.4(@atb-as/theme@16.5.0)(postcss@8.5.15))(@internationalized/date@3.12.4)(@types/react@19.1.10)(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(lodash@4.18.1)(next@15.5.28(@babel/core@7.29.7)(@playwright/test@1.60.0)(@types/node@24.2.1)(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-aria-components@1.22.1(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)(swr@2.4.1(react@19.1.4))(uuid@11.1.1)
       '@react-aria/focus':
         specifier: ^3.21.0
         version: 3.22.1(react-dom@19.1.4(react@19.1.4))(react@19.1.4)
@@ -330,8 +330,8 @@ packages:
       subscriptions-transport-ws:
         optional: true
 
-  '@apollo/client@4.3.8':
-    resolution: {integrity: sha512-g04oCNYjbbjpecZmcUOE0fZLt3vMFwoZJ+o4iu0N3bDDhMR95/ZVzWL9v3mM7WDSPxI0++P2348yAbSWceLoZA==}
+  '@apollo/client@4.3.11':
+    resolution: {integrity: sha512-+3zqBQ9/AHvz+SxvAuo2LmzpsCCbHdWlqP58zicdI/W0vIM2cvvHnZnEaazEMte/0v/h0Vcvhigf0MjnnV3r2g==}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
       graphql-ws: ^5.5.5 || ^6.0.3
@@ -2417,16 +2417,16 @@ packages:
   '@microsoft/tsdoc@0.16.0':
     resolution: {integrity: sha512-xgAyonlVVS+q7Vc7qLW0UrJU7rSFcETRWsqdXZtjzRU8dF+6CkozTK4V4y1LwOX7j8r/vHphjDeMeGI4tNGeGA==}
 
-  '@mrfylke/contact-form@0.2.4':
-    resolution: {integrity: sha512-kFyF2Ybm7yl9gRAUr3LBrwXBF8qaxNmut1TO8AHobT4WojoC6XkIYyECARefucYObrEAKmmjwmLjXgjJUQDbHw==}
+  '@mrfylke/contact-form@0.2.5':
+    resolution: {integrity: sha512-3f5H1/+aYOpJXgO/D6n90gd9kO+AdlD5qzcpg07sg4OHz3xx//TZnVO/7GGzV7mm3liQ9xhPJpKOS3e//xE7dg==}
     peerDependencies:
-      '@atb-as/theme': ^16.5.0
+      '@atb-as/theme': ^16.6.0
       '@atb-as/token': ^0.0.4
       '@internationalized/date': ^3.12.3
       lodash: ^4.18.1
       next: '>=15.0.0'
       react: ^18.3.1
-      react-aria-components: ^1.22.1
+      react-aria-components: ^1.23.0
       react-dom: ^18.3.1
       swr: ^2.5.1
       uuid: ^13.0.2
@@ -4685,6 +4685,12 @@ packages:
 
   graphql-tag@2.12.7:
     resolution: {integrity: sha512-xnE/NFzy+0eIesvAsREJZ284zTl/wYuBAvpsFSDhRGRdRHdnE90M21Q3xAWyYInb0J756c6x0pIQ62+vtvOs1Q==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  graphql-tag@2.13.0:
+    resolution: {integrity: sha512-8M0RhYj4TYS3K5e1TfplDa5x4MEHf0/RbXYfG/Y9ltWtaMr6OxFaaAZoEV8sdUadaQMkV9ACEmmLSnxTA8DAPw==}
     engines: {node: '>=10'}
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
@@ -6965,14 +6971,14 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@apollo/client@4.3.8(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(graphql@17.1.0)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)':
+  '@apollo/client@4.3.11(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(graphql@17.1.0)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@wry/caches': 1.0.1
       '@wry/equality': 0.5.7
       '@wry/trie': 0.5.0
       graphql: 17.1.0
-      graphql-tag: 2.12.7(graphql@17.1.0)
+      graphql-tag: 2.13.0(graphql@17.1.0)
       optimism: 0.18.1
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -9619,9 +9625,9 @@ snapshots:
 
   '@microsoft/tsdoc@0.16.0': {}
 
-  '@mrfylke/contact-form@0.2.4(@atb-as/theme@16.5.0)(@atb-as/token@0.0.4(@atb-as/theme@16.5.0)(postcss@8.5.15))(@internationalized/date@3.12.4)(@types/react@19.1.10)(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(lodash@4.18.1)(next@15.5.28(@babel/core@7.29.7)(@playwright/test@1.60.0)(@types/node@24.2.1)(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-aria-components@1.22.1(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)(swr@2.4.1(react@19.1.4))(uuid@11.1.1)':
+  '@mrfylke/contact-form@0.2.5(@atb-as/theme@16.5.0)(@atb-as/token@0.0.4(@atb-as/theme@16.5.0)(postcss@8.5.15))(@internationalized/date@3.12.4)(@types/react@19.1.10)(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(lodash@4.18.1)(next@15.5.28(@babel/core@7.29.7)(@playwright/test@1.60.0)(@types/node@24.2.1)(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-aria-components@1.22.1(react-dom@19.1.4(react@19.1.4))(react@19.1.4))(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)(swr@2.4.1(react@19.1.4))(uuid@11.1.1)':
     dependencies:
-      '@apollo/client': 4.3.8(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(graphql@17.1.0)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)
+      '@apollo/client': 4.3.11(graphql-ws@6.0.8(graphql@16.14.2)(ws@8.21.0))(graphql@17.1.0)(react-dom@19.1.4(react@19.1.4))(react@19.1.4)(rxjs@7.8.2)
       '@atb-as/config-specs': 12.1.0(zod@4.6.7)
       '@atb-as/theme': 16.5.0
       '@atb-as/token': 0.0.4(@atb-as/theme@16.5.0)(postcss@8.5.15)
@@ -12105,6 +12111,11 @@ snapshots:
       tslib: 2.9.1
 
   graphql-tag@2.12.7(graphql@17.1.0):
+    dependencies:
+      graphql: 17.1.0
+      tslib: 2.9.1
+
+  graphql-tag@2.13.0(graphql@17.1.0):
     dependencies:
       graphql: 17.1.0
       tslib: 2.9.1
