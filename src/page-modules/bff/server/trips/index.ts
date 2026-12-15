@@ -32,11 +32,9 @@ const DEFAULT_JOURNEY_CONFIG = {
   transferPenalty: journeyApiConfigurations.transferPenalty ?? 10, // An extra penalty added on transfers (i.e. all boardings except the first one)
 };
 
-/**
- * A trip pattern in the format atb-bff returns and the journey service stores.
- */
 export type BffTripPattern = Omit<ExtendedTripPatternType, 'legs'> & {
   legs: Omit<ExtendedLegType, 'mapLegs' | 'notices'>[];
+  signature?: string;
 };
 
 export type BffTripApi = {

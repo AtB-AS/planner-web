@@ -21,10 +21,10 @@ function createJourneyServiceApi(
   request: HttpRequester<'http-journey'>,
 ): JourneyServiceApi {
   return {
-    async saveTrip(tripPattern) {
+    async saveTrip({ signature, ...tripPattern }) {
       const result = await request('/trip', {
         method: 'POST',
-        body: JSON.stringify({ tripPattern }),
+        body: JSON.stringify({ tripPattern, signature }),
       });
       return (await result.json()).tripId;
     },
