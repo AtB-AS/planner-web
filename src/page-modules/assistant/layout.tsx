@@ -11,7 +11,12 @@ import type { GeocoderFeature } from '@atb/modules/geocoder';
 import { PageText, useTranslation } from '@atb/translations';
 import { FocusScope } from '@react-aria/focus';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FormEventHandler, PropsWithChildren, useState } from 'react';
+import {
+  FormEventHandler,
+  PropsWithChildren,
+  useEffect,
+  useState,
+} from 'react';
 import style from './assistant.module.css';
 import { FromToTripQuery } from './types';
 import { TabLink } from '@atb/components/tab-link';
@@ -40,9 +45,18 @@ function AssistantLayout({ children, tripQuery }: AssistantLayoutProps) {
     tripQuery.searchTime,
   );
   const [isSwapping, setIsSwapping] = useState(false);
-  const { navigate, getLatestTripQuery, isPerformingSearchNavigation } =
-    useTripQueryNavigation(tripQuery);
+  const {
+    navigate,
+    getLatestTripQuery,
+    isPerformingSearchNavigation,
+    externalChangeKey,
+  } = useTripQueryNavigation(tripQuery);
   const [geolocationError, setGeolocationError] = useState<string | null>(null);
+
+  // Reset the search time when the search is changed by the home link or back/forward.
+  useEffect(() => {
+    setSearchTime(tripQuery.searchTime);
+  }, [externalChangeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Loading the transport mode filter data here instead of in the component
   // avoids the data loading when the filter is mounted which causes the
@@ -187,7 +201,7 @@ function AssistantLayout({ children, tripQuery }: AssistantLayoutProps) {
                 }}
                 transition={{ duration: 0.25, ease: [0.04, 0.62, 0.23, 0.98] }}
               >
-                <div className={style.alternatives}>
+                <div className={style.alternatives} key={externalChangeKey}>
                   <TransportModeFilter
                     filterState={tripQuery.transportModeFilter}
                     data={transportModeFilter}
