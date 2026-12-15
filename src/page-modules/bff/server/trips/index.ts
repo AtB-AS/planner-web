@@ -37,6 +37,8 @@ const DEFAULT_JOURNEY_CONFIG = {
  */
 export type BffTripPattern = Omit<ExtendedTripPatternType, 'legs'> & {
   legs: Omit<ExtendedLegType, 'mapLegs' | 'notices'>[];
+  /** Set by atb-bff on trip patterns from trip searches. */
+  signature?: string;
 };
 
 export type BffTripApi = {
