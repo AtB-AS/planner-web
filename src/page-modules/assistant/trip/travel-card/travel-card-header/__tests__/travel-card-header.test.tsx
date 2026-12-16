@@ -3,7 +3,7 @@ import mockRouter from 'next-router-mock';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDynamicRouteParser } from 'next-router-mock/dynamic-routes';
 import { TravelCardHeader } from '..';
-import { tripPatternWithDetailsFixture } from '../../__tests__/trip-pattern.fixture';
+import { extendedTripPatternFixture } from '../../__tests__/trip-pattern.fixture';
 import {
   AppCookiesProvider,
   AppCookiesProviderProps,
@@ -34,7 +34,7 @@ const customRender = (
 
 describe('travel card header', function () {
   it('should render travel card header with duration and ended status', async () => {
-    render(<TravelCardHeader tripPattern={tripPatternWithDetailsFixture} />);
+    render(<TravelCardHeader tripPattern={extendedTripPatternFixture} />);
 
     expect(screen.getByTestId('resultDuration')).toBeInTheDocument();
     expect(screen.getByText('Reisen er ferdig')).toBeInTheDocument();
@@ -42,7 +42,7 @@ describe('travel card header', function () {
 
   it('should render trip pattern header in english', async () => {
     customRender(
-      <TravelCardHeader tripPattern={tripPatternWithDetailsFixture} />,
+      <TravelCardHeader tripPattern={extendedTripPatternFixture} />,
       {
         providerProps: {
           initialCookies: {
@@ -58,7 +58,7 @@ describe('travel card header', function () {
 
   it('should render travel card header in nynorsk', async () => {
     customRender(
-      <TravelCardHeader tripPattern={tripPatternWithDetailsFixture} />,
+      <TravelCardHeader tripPattern={extendedTripPatternFixture} />,
       {
         providerProps: {
           initialCookies: {
@@ -75,7 +75,7 @@ describe('travel card header', function () {
   it('should render the from-to row as a level 2 heading when includeFromToInfo is set', async () => {
     render(
       <TravelCardHeader
-        tripPattern={tripPatternWithDetailsFixture}
+        tripPattern={extendedTripPatternFixture}
         size="large"
         includeFromToInfo
       />,
@@ -87,7 +87,7 @@ describe('travel card header', function () {
   });
 
   it('should not render a heading or from-to row by default', async () => {
-    render(<TravelCardHeader tripPattern={tripPatternWithDetailsFixture} />);
+    render(<TravelCardHeader tripPattern={extendedTripPatternFixture} />);
 
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
     expect(screen.queryByTestId('fromToRow')).not.toBeInTheDocument();
@@ -96,7 +96,7 @@ describe('travel card header', function () {
   it('should prefix the start time with the date when includeDayInfo is set and the trip is not today', async () => {
     render(
       <TravelCardHeader
-        tripPattern={tripPatternWithDetailsFixture}
+        tripPattern={extendedTripPatternFixture}
         includeDayInfo
       />,
     );
@@ -107,7 +107,7 @@ describe('travel card header', function () {
   });
 
   it('should not prefix the start time with the date by default', async () => {
-    render(<TravelCardHeader tripPattern={tripPatternWithDetailsFixture} />);
+    render(<TravelCardHeader tripPattern={extendedTripPatternFixture} />);
 
     expect(screen.getByTestId('expectedTimeRange')).toHaveTextContent(
       /^01:00 - 02:00$/,
@@ -117,7 +117,7 @@ describe('travel card header', function () {
   it('should not render the duration when includeDuration is false', async () => {
     render(
       <TravelCardHeader
-        tripPattern={tripPatternWithDetailsFixture}
+        tripPattern={extendedTripPatternFixture}
         includeDuration={false}
       />,
     );
@@ -126,7 +126,7 @@ describe('travel card header', function () {
   });
 
   it('should provide a screen reader label for the time range', async () => {
-    render(<TravelCardHeader tripPattern={tripPatternWithDetailsFixture} />);
+    render(<TravelCardHeader tripPattern={extendedTripPatternFixture} />);
 
     expect(screen.getByTestId('expectedTimeRange')).toHaveAttribute(
       'aria-hidden',
@@ -137,10 +137,10 @@ describe('travel card header', function () {
 
   it('should announce new and original times when the trip is delayed', async () => {
     const delayedTripPattern = {
-      ...tripPatternWithDetailsFixture,
+      ...extendedTripPatternFixture,
       legs: [
         {
-          ...tripPatternWithDetailsFixture.legs[0],
+          ...extendedTripPatternFixture.legs[0],
           aimedStartTime: '2023-01-01T00:45:00+01:00',
         },
       ],

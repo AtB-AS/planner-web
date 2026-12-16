@@ -1,12 +1,12 @@
 import { tryResult } from '@atb/modules/api-server';
 import {
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
   RefreshTripRequestBodySchema,
 } from '@atb/page-modules/assistant';
 import { handlerWithAssistantClient } from '@atb/page-modules/assistant/server';
 import { ApiError } from 'next/dist/server/api-utils';
 
-export default handlerWithAssistantClient<ExtendedTripPatternWithDetailsType>({
+export default handlerWithAssistantClient<ExtendedTripPatternType>({
   async POST(req, res, { client, ok }) {
     return tryResult(req, res, async () => {
       const bodyRes = RefreshTripRequestBodySchema.safeParse(req.body);
@@ -15,7 +15,7 @@ export default handlerWithAssistantClient<ExtendedTripPatternWithDetailsType>({
       }
 
       const refreshed = await client.refreshSingleTrip(
-        req.body as ExtendedTripPatternWithDetailsType,
+        req.body as ExtendedTripPatternType,
       );
       return ok(refreshed);
     });

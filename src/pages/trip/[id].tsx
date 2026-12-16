@@ -1,6 +1,8 @@
 import DefaultLayout from '@atb/layouts/default';
 import { NextPage } from 'next';
-import { withAssistantClient } from '@atb/page-modules/assistant/server';
+import { withTripClient } from '@atb/page-modules/journey/server';
+import { toExtendedTripPattern } from '@atb/page-modules/bff/server/trips';
+import { validate as isUuid } from 'uuid';
 import {
   AssistantDetails,
   AssistantDetailsProps,
@@ -24,8 +26,8 @@ function AssistantDetailsRouting(props: AssistantDetailsRoutingProps) {
 
   return (
     <EmptyMessage
-      title={t(PageText.Assistant.details.errorDefault)}
-      details={t(PageText.Assistant.details.errorDefault)}
+      title={t(PageText.Assistant.details.notFoundError.title)}
+      details={t(PageText.Assistant.details.notFoundError.description)}
     />
   );
 }
@@ -48,28 +50,41 @@ export default AssistantDetailsPage;
 
 export const getServerSideProps = withAccessLogging(
   withGlobalData(
-    withAssistantClient<
-      AssistantDetailsRoutingProps,
-      { id: string[] | undefined }
-    >(async function ({ client, params }) {
-      if (!params?.id) {
+    withTripClient<AssistantDetailsRoutingProps, { id: string | undefined }>(
+      async function ({ client, params }) {
+        if (!params?.id || !isUuid(params.id)) {
+          return {
+            props: { empty: true },
+          };
+        }
+
+        const storedTrip = await client
+          .getTrip(params.id)
+          .catch(() => undefined);
+
+        if (!storedTrip) {
+          return {
+            props: { empty: true },
+          };
+        }
+
+        const tripPattern = await client
+          .refreshSingleTrip(toExtendedTripPattern(storedTrip))
+          .catch(() => ({
+            ...toExtendedTripPattern(storedTrip),
+            status: 'stale' as const,
+          }));
+
+        if (!tripPattern) {
+          return {
+            props: { empty: true },
+          };
+        }
+
         return {
-          props: { empty: true },
+          props: { tripPatterns: [tripPattern] },
         };
-      }
-
-      const id = params.id.toString();
-      const result = await client.singleTrip(id);
-
-      if (!result) {
-        return {
-          props: { empty: true },
-        };
-      }
-
-      return {
-        props: { tripPatterns: result.trip.tripPatterns },
-      };
-    }),
+      },
+    ),
   ),
 );

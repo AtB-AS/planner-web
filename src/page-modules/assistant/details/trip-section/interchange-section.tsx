@@ -6,9 +6,9 @@ import { PageText, useTranslation } from '@atb/translations';
 import { and } from '@atb/utils/css';
 import style from './trip-section.module.css';
 import { secondsToDuration } from '@atb/utils/date';
-import { LegWithDetailsFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { LegFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 
-type Interchange = NonNullable<LegWithDetailsFragment['interchangeTo']>;
+type Interchange = NonNullable<LegFragment['interchangeTo']>;
 type InterchangeServiceJourney = Interchange['fromServiceJourney'];
 
 type Props = {

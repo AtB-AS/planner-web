@@ -1,11 +1,8 @@
 import { TransferRisk } from '@atb-as/utils';
-import {
-  LegWithDetailsFragment,
-  QuayFragment,
-} from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { LegFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
 } from '@atb/page-modules/assistant';
 import {
   formatToClock,
@@ -28,7 +25,7 @@ import { isDefined } from '@atb/utils/presence';
 import { onlyUniques } from '@atb/utils/only-uniques';
 
 export const tripSummary = (
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
   t: TranslateFunction,
   language: Language,
   listPosition: number,
@@ -236,7 +233,7 @@ export type StatusConfig = {
 };
 
 export function getTripPatternStatus(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): TripPatternStatusType | undefined {
   if (tripPattern.legs.some((leg) => leg.fromEstimatedCall?.cancellation))
     return 'cancelled';
@@ -289,9 +286,7 @@ export function getStatusConfig(
 
 const DEFAULT_THRESHOLD_AIMED_EXPECTED_IN_SECONDS = 60;
 
-export function getTripPatternAimedTimes(
-  tripPattern: ExtendedTripPatternWithDetailsType,
-) {
+export function getTripPatternAimedTimes(tripPattern: ExtendedTripPatternType) {
   return {
     aimedStartTime:
       tripPattern.aimedStartTime ?? tripPattern.legs[0]?.aimedStartTime,
@@ -302,7 +297,7 @@ export function getTripPatternAimedTimes(
 }
 
 export function shouldShowAimedTime(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): boolean {
   const { aimedStartTime, aimedEndTime } =
     getTripPatternAimedTimes(tripPattern);
@@ -315,12 +310,12 @@ export function shouldShowAimedTime(
   return startTimeDiffers || endTimeDiffers;
 }
 
-export function isLegFlexibleTransport(leg: LegWithDetailsFragment): boolean {
+export function isLegFlexibleTransport(leg: LegFragment): boolean {
   return !!leg.line?.flexibleLineType;
 }
 
 export function getFilteredLegsByWalkOrWaitTime(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): ExtendedLegType[] {
   const legs = tripPattern.legs;
   return legs.filter((leg, i) =>
@@ -340,8 +335,8 @@ function significantWaitTime(seconds: number) {
 }
 
 function isSignificantFootLegWalkOrWaitTime(
-  leg: LegWithDetailsFragment,
-  nextLeg?: LegWithDetailsFragment,
+  leg: LegFragment,
+  nextLeg?: LegFragment,
 ) {
   if (leg.mode !== 'foot') return true;
 
@@ -357,7 +352,7 @@ function isSignificantFootLegWalkOrWaitTime(
 
 export function getQuayOrPlaceName(
   t: TranslateFunction,
-  quay?: QuayFragment,
+  quay?: LegFragment['fromPlace']['quay'],
   name?: string,
 ): string | undefined {
   if (!quay) return name;
@@ -366,7 +361,7 @@ export function getQuayOrPlaceName(
   return `${quay.name}${prefix ? prefix : ' '}${quay.publicCode}`;
 }
 
-function isSignificantDifference(leg: LegWithDetailsFragment) {
+function isSignificantDifference(leg: LegFragment) {
   return (
     getTimeRepresentationType({
       missingRealTime: !leg.realtime,
@@ -378,12 +373,12 @@ function isSignificantDifference(leg: LegWithDetailsFragment) {
 }
 
 function getTripPatternBookingsRequiredCount(
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
 ): number {
   return tripPattern?.legs?.filter((leg) => getLegRequiresBooking(leg)).length;
 }
 
-function getLegRequiresBooking(leg: LegWithDetailsFragment): boolean {
+function getLegRequiresBooking(leg: LegFragment): boolean {
   return isLegFlexibleTransport(leg);
 }
 

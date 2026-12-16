@@ -1,0 +1,66 @@
+fragment situation on PtSituationElement {
+  id
+  situationNumber
+  summary {
+    ...multilingualString
+  }
+  description {
+    ...multilingualString
+  }
+  reportType
+  advice {
+    ...multilingualString
+  }
+  infoLinks {
+    ...infoLink
+  }
+  validityPeriod {
+    ...validityPeriod
+  }
+  affects {
+    ...affects
+  }
+}
+
+fragment affects on Affects {
+  __typename
+  ... on AffectedStopPlace {
+    stopPlace {
+      name
+    }
+    quay {
+      name
+    }
+  }
+  ... on AffectedStopPlaceOnServiceJourney {
+    stopPlace {
+      name
+    }
+    quay {
+      name
+    }
+  }
+  ... on AffectedStopPlaceOnLine {
+    stopPlace {
+      name
+    }
+    quay {
+      name
+    }
+  }
+}
+
+fragment multilingualString on MultilingualString {
+  language
+  value
+}
+
+fragment infoLink on infoLink {
+  uri
+  label
+}
+
+fragment validityPeriod on ValidityPeriod {
+  startTime
+  endTime
+}

@@ -1,4 +1,4 @@
-import { ButtonLink } from '@atb/components/button';
+import { Button } from '@atb/components/button';
 import { MonoIcon } from '@atb/components/icon';
 import {
   TransportMonoIcon,
@@ -6,17 +6,22 @@ import {
 } from '@atb/modules/transport-mode';
 import { PageText, TranslateFunction, useTranslation } from '@atb/translations';
 import { secondsToDurationShort } from '@atb/utils/date';
+import { useOpenTrip } from '@atb/page-modules/journey/use-open-trip';
+import type { ExtendedTripPatternType } from '@atb/page-modules/assistant';
+import { MessageBox } from '@atb/components/message-box';
+import style from './non-transit-pill.module.css';
 
 type NonTransitTripProps = {
   nonTransit: {
     mode: TransportModeType;
     rentedBike: boolean;
     duration: number;
-    compressedQuery: string;
+    tripPattern: ExtendedTripPatternType;
   };
 };
 export function NonTransitTrip({ nonTransit }: NonTransitTripProps) {
   const { t, language } = useTranslation();
+  const { openTrip, isLoading, isError } = useOpenTrip();
 
   if (!nonTransit) {
     return null;
@@ -26,17 +31,28 @@ export function NonTransitTrip({ nonTransit }: NonTransitTripProps) {
   const durationShort = secondsToDurationShort(nonTransit.duration, language);
 
   return (
-    <ButtonLink
-      radiusSize="circular"
-      size="pill"
-      href={`/assistant/${nonTransit.compressedQuery}`}
-      title={`${modeText} ${durationShort}`}
-      testID={`non-transit-pill-${mode}`}
-      icon={{
-        left: <TransportMonoIcon transportMode={mode} />,
-        right: <MonoIcon icon="navigation/ArrowRight" />,
-      }}
-    />
+    <>
+      <Button
+        radiusSize="circular"
+        size="pill"
+        onClick={() => openTrip(nonTransit.tripPattern)}
+        state={isLoading ? 'loading' : 'none'}
+        title={`${modeText} ${durationShort}`}
+        testID={`non-transit-pill-${mode}`}
+        icon={{
+          left: <TransportMonoIcon transportMode={mode} />,
+          right: <MonoIcon icon="navigation/ArrowRight" />,
+        }}
+      />
+      {isError && (
+        <div className={style.error}>
+          <MessageBox
+            type="error"
+            message={t(PageText.Assistant.trip.openTripError)}
+          />
+        </div>
+      )}
+    </>
   );
 }
 

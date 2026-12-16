@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getAffectedStopNames, getMostCriticalStatus } from '../utils';
-import { SituationFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { SituationFragment } from '../journey-gql/situation.generated.ts';
 
 type Affects = SituationFragment['affects'];
 

@@ -149,7 +149,11 @@ const AssistantInternal = {
         unknownPlace: _('ukjent', 'unknown', 'ukjend'),
       },
       quayPublicCodePrefix: _('', '', ''),
-      details: _('Flere detaljer', 'More details', 'Fleire detaljar'),
+      details: _(
+        'Åpne reiseforslag',
+        'Open trip suggestion',
+        'Opne reiseforslag',
+      ),
       userType: (userType: Traveller['userType']) => {
         switch (userType) {
           case 'ANYONE':
@@ -245,17 +249,17 @@ const AssistantInternal = {
       'Load more results',
       'Last inn fleire reiseforslag',
     ),
-    disabledFetchMore: _(
-      'Flere resultater er ikke tilgjengelig ved via-søk',
-      'More results are not available with via search',
-      'Fleire resultat er ikkje tilgjengeleg ved via-søk',
-    ),
     nonTransit: {
       foot: _('Gå', 'Walk', 'Gå'),
       bicycle: _('Sykkel', 'Bike', 'Sykkel'),
       bikeRental: _('Bysykkel', 'City bike', 'Bysykkel'),
       unknown: _('Ukjent', 'Unknown', 'Ukjent'),
     },
+    openTripError: _(
+      'Kunne ikke åpne reiseforslag. Prøv på nytt.',
+      'Could not open the trip suggestion. Please try again.',
+      'Kunne ikkje opne reiseforslag. Prøv på nytt.',
+    ),
     tripSummary: {
       header: {
         title: (mode: string, placeName: string) =>
@@ -441,11 +445,18 @@ const AssistantInternal = {
     },
   },
   details: {
-    errorDefault: _(
-      'Vi kunne ikke oppdatere reiseforslaget ditt. Det kan hende reisen har endra seg eller er utdatert?',
-      'We could not update your trip plan. Perhaps your trip has changed or timed out?',
-      'Vi kunne ikkje oppdatere reiseforslaget ditt. Det kan hende reisa har endra seg eller er utdatert.',
-    ),
+    notFoundError: {
+      title: _(
+        'Vi finner ikke reisen',
+        'We cannot find the trip',
+        'Vi finn ikkje reisa',
+      ),
+      description: _(
+        'Dette kan skyldes at lenken har utgått eller at lenketeksten er feil.',
+        'This may be because the link has expired or the link text is incorrect.',
+        'Dette kan skuldast at lenkja har utgått eller at lenketeksten er feil.',
+      ),
+    },
     header: {
       title: _('Reisedetaljer', 'Trip details', 'Reisedetaljar'),
       titleFromTo: ({

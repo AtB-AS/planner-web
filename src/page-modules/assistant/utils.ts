@@ -3,7 +3,7 @@ import { GeocoderFeature } from '@atb/modules/geocoder';
 import { FromToTripQuery, TripQuery, TripQuerySchema } from './types';
 import { TravelSearchFiltersType } from '@atb-as/config-specs';
 import { filterNotices } from '@atb/modules/situations-and-notices';
-import { LegWithDetailsFragment } from './journey-gql/trip-with-details.generated';
+import { LegFragment } from './journey-gql/trip-with-details.generated';
 import { MEDIUM_WALK_SPEED } from './walk-speed-input';
 import { defaultTransferSlack } from './transfer-slack-input';
 import { Mode } from '@atb/modules/graphql-types';
@@ -135,7 +135,7 @@ export function setTransportModeFilters(
   );
 }
 
-export const getNoticesForLeg = (leg: LegWithDetailsFragment) =>
+export const getNoticesForLeg = (leg: LegFragment) =>
   filterNotices([
     ...(leg.line?.notices || []),
     ...(leg.serviceJourney?.notices || []),
@@ -145,20 +145,20 @@ export const getNoticesForLeg = (leg: LegWithDetailsFragment) =>
   ]);
 
 /** Notices on "route" level: Line, ServiceJourney and JourneyPattern. */
-export const getNoticesForRoute = (leg: LegWithDetailsFragment) =>
+export const getNoticesForRoute = (leg: LegFragment) =>
   filterNotices([
     ...(leg.line?.notices || []),
     ...(leg.serviceJourney?.notices || []),
     ...(leg.serviceJourney?.journeyPattern?.notices || []),
   ]);
 
-export const getNoticesForFromEstimatedCall = (leg: LegWithDetailsFragment) =>
+export const getNoticesForFromEstimatedCall = (leg: LegFragment) =>
   filterNotices(leg.fromEstimatedCall?.notices || []);
 
-export const getNoticesForToEstimatedCall = (leg: LegWithDetailsFragment) =>
+export const getNoticesForToEstimatedCall = (leg: LegFragment) =>
   filterNotices(leg.toEstimatedCall?.notices || []);
 
-export function withinZoneIds(legs: LegWithDetailsFragment[]): string[] {
+export function withinZoneIds(legs: LegFragment[]): string[] {
   const allZoneIds = new Set<string>();
   legs.forEach((leg) => {
     leg.fromPlace.quay?.tariffZones?.forEach((zone) => allZoneIds.add(zone.id));

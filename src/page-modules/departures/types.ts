@@ -4,14 +4,14 @@ import {
   ServiceJourneyWithEstimatedCallsQuery,
 } from '@atb/page-modules/departures/journey-gql/service-journey-with-estimated-calls.generated.ts';
 import { MapLegType } from '@atb/components/map';
-import { StopPlaceFragment } from '@atb/page-modules/departures/journey-gql/nearest-stop-places.generated';
+import { NearestStopPlaceFragment } from '@atb/page-modules/departures/journey-gql/nearest-stop-places.generated';
 import {
   DepartureQuayFragment,
   StopPlaceQuayDeparturesQuery,
 } from '@atb/page-modules/departures/journey-gql/departures.generated.ts';
 import { EstimatedCallFragment } from '@atb/page-modules/departures/journey-gql/estimated-calls.generated.ts';
 import { GetStopPlaceQuery } from '@atb/page-modules/departures/journey-gql/stop-place.generated.ts';
-import { SituationFragment } from '../assistant/journey-gql/trip-with-details.generated';
+import { SituationFragment } from '@atb/modules/situations-and-notices/journey-gql/situation.generated';
 import { GeocoderFeature } from '@atb/modules/geocoder';
 
 /**
@@ -34,7 +34,7 @@ import { GeocoderFeature } from '@atb/modules/geocoder';
  *   };
  *
  * export type NearestStopPlaceType = {
- *   stopPlace: StopPlaceFragment & { situations: SituationFragment[] };
+ *   stopPlace: NearestStopPlaceFragment & { situations: SituationFragment[] };
  *   distance?: number;
  * };
  */
@@ -63,7 +63,7 @@ export type ServiceJourneyType =
   };
 
 export type NearestStopPlaceType = {
-  stopPlace: StopPlaceFragment & { situations: SituationFragment[] };
+  stopPlace: NearestStopPlaceFragment & { situations: SituationFragment[] };
   distance?: number;
 };
 
