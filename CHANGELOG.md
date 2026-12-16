@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.34.0](https://github.com/AtB-AS/planner-web/compare/v3.33.1...v3.34.0) (2026-12-16)
+
+
+### Features
+
+* **atb-contact:** rename tile "Bedrift" to "For bedrifter" ([#880](https://github.com/AtB-AS/planner-web/issues/880)) ([2523312](https://github.com/AtB-AS/planner-web/commit/25233123df821bb4eeab2257780c009c608a367e))
+* bump @mrfylke/contact-form to 0.2.5 ([#877](https://github.com/AtB-AS/planner-web/issues/877)) ([bf6c930](https://github.com/AtB-AS/planner-web/commit/bf6c930fd3ab2658bcf9fd07627de17db5c36864))
+
+
+### Bug Fixes
+
+* reset state when query changes ([#879](https://github.com/AtB-AS/planner-web/issues/879)) ([42aa1fa](https://github.com/AtB-AS/planner-web/commit/42aa1fa2259d2d4cc1bfe636187e9316b04b6ae0))
+
 ## [3.33.1](https://github.com/AtB-AS/planner-web/compare/v3.33.0...v3.33.1) (2026-12-07)
 
 
