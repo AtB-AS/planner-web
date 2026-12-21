@@ -9,7 +9,7 @@ import {
   TripsType,
 } from '@atb/page-modules/assistant';
 import { withAssistantClient } from '@atb/page-modules/assistant/server';
-import { getAssistantTripIfCached } from '@atb/page-modules/assistant/server/trip-cache';
+import { getAssistantTripIfCached } from '@atb/page-modules/bff/server/trips/trip-cache';
 import type { GetServerSideProps, NextPage } from 'next';
 import { withGlobalData, type WithGlobalData } from '@atb/modules/global-data';
 import { withAccessLogging } from '@atb/modules/logging';

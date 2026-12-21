@@ -14,9 +14,9 @@ import {
   useTranslation,
 } from '@atb/translations';
 import { formatToClock } from '@atb/utils/date';
-import { tripPatternWithDetailsFixture } from './trip-pattern.fixture.ts';
+import { extendedTripPatternFixture } from './trip-pattern.fixture.ts';
 import { tripSummary } from '../../utils.ts';
-import { ExtendedTripPatternWithDetailsType } from '@atb/page-modules/assistant';
+import { ExtendedTripPatternType } from '@atb/page-modules/assistant';
 import { PurchaseWhen } from '@atb/modules/graphql-types/journeyplanner-types_v3.generated.ts';
 
 beforeEach(function () {
@@ -55,7 +55,7 @@ const customRender = (
 };
 
 const renderSummary = (
-  tripPattern: ExtendedTripPatternWithDetailsType,
+  tripPattern: ExtendedTripPatternType,
   listPosition: number = 1,
   providerProps?: AppCookiesProviderProps,
 ) => {
@@ -78,7 +78,7 @@ const renderSummary = (
 describe('trip pattern', function () {
   describe('trip summary', function () {
     it('should create correct summary', () => {
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture);
+      const ariaLabel = renderSummary(extendedTripPatternFixture);
 
       const startTime = formatToClock(
         tripPatternFixture.expectedStartTime,
@@ -97,7 +97,7 @@ describe('trip pattern', function () {
     });
 
     it('should create summary in English', () => {
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture, 1, {
+      const ariaLabel = renderSummary(extendedTripPatternFixture, 1, {
         initialCookies: {
           darkmode: false,
           language: 'en-US',
@@ -121,7 +121,7 @@ describe('trip pattern', function () {
     });
 
     it('should create summary in nynorsk', () => {
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture, 1, {
+      const ariaLabel = renderSummary(extendedTripPatternFixture, 1, {
         initialCookies: {
           darkmode: false,
           language: 'nn',
@@ -147,7 +147,7 @@ describe('trip pattern', function () {
     it('should create summary with information about started trip', () => {
       vi.setSystemTime(new Date('2023-01-01T01:30:00+01:00'));
 
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture);
+      const ariaLabel = renderSummary(extendedTripPatternFixture);
 
       expect(ariaLabel).toContain('Reisen har startet');
     });
@@ -155,28 +155,26 @@ describe('trip pattern', function () {
     it('should create summary with information about ended trip', () => {
       vi.setSystemTime(new Date('2023-01-02T12:00:00+01:00'));
 
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture);
+      const ariaLabel = renderSummary(extendedTripPatternFixture);
 
       expect(ariaLabel).toContain('Reisen er ferdig');
     });
 
     it('should create summary with correct result number', () => {
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture, 5);
+      const ariaLabel = renderSummary(extendedTripPatternFixture, 5);
 
       expect(ariaLabel).toContain('Reiseresultat 5');
     });
 
     it('should create summary with information about cancelled trip', () => {
       const cancelledTripPattern = {
-        ...tripPatternWithDetailsFixture,
+        ...extendedTripPatternFixture,
         legs: [
           {
-            ...tripPatternWithDetailsFixture.legs[0],
+            ...extendedTripPatternFixture.legs[0],
             fromEstimatedCall: {
-              stopPositionInPattern: 0,
-              notices: [],
+              ...extendedTripPatternFixture.legs[0].fromEstimatedCall!,
               cancellation: true,
-              requestStop: false,
             },
           },
         ],
@@ -189,7 +187,7 @@ describe('trip pattern', function () {
 
     it('should create summary with information about an uncertain transfer', () => {
       const ariaLabel = renderSummary({
-        ...tripPatternWithDetailsFixture,
+        ...extendedTripPatternFixture,
         transferRisk: 'uncertain',
       });
 
@@ -198,7 +196,7 @@ describe('trip pattern', function () {
 
     it('should create summary with information about stale trip', () => {
       const ariaLabel = renderSummary({
-        ...tripPatternWithDetailsFixture,
+        ...extendedTripPatternFixture,
         status: 'stale',
       });
 
@@ -207,10 +205,10 @@ describe('trip pattern', function () {
 
     it('should create summary with information about required booking', () => {
       const bookingTripPattern = {
-        ...tripPatternWithDetailsFixture,
+        ...extendedTripPatternFixture,
         legs: [
           {
-            ...tripPatternWithDetailsFixture.legs[0],
+            ...extendedTripPatternFixture.legs[0],
             bookingArrangements: {},
           },
         ],
@@ -223,10 +221,10 @@ describe('trip pattern', function () {
 
     it('should create summary with information about exceeded booking deadline', () => {
       const bookingTripPattern = {
-        ...tripPatternWithDetailsFixture,
+        ...extendedTripPatternFixture,
         legs: [
           {
-            ...tripPatternWithDetailsFixture.legs[0],
+            ...extendedTripPatternFixture.legs[0],
             bookingArrangements: {
               bookWhen: PurchaseWhen.UntilPreviousDay,
               latestBookingTime: '10:00:00',
@@ -242,10 +240,10 @@ describe('trip pattern', function () {
 
     it('should create summary with original times when expected times differ', () => {
       const delayedTripPattern = {
-        ...tripPatternWithDetailsFixture,
+        ...extendedTripPatternFixture,
         legs: [
           {
-            ...tripPatternWithDetailsFixture.legs[0],
+            ...extendedTripPatternFixture.legs[0],
             aimedStartTime: '2023-01-01T00:45:00+01:00',
           },
         ],
@@ -263,7 +261,7 @@ describe('trip pattern', function () {
     });
 
     it('should not include original times when they match expected times', () => {
-      const ariaLabel = renderSummary(tripPatternWithDetailsFixture);
+      const ariaLabel = renderSummary(extendedTripPatternFixture);
 
       expect(ariaLabel).not.toContain('Opprinnelig');
     });

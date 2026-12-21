@@ -23,14 +23,14 @@ query nearestStopPlaces(
       node {
         distance
         place {
-          ...stopPlace
+          ...nearestStopPlace
         }
       }
     }
   }
 }
 
-fragment stopPlace on StopPlace {
+fragment nearestStopPlace on StopPlace {
   name
   description
   quays(filterByInUse: true) {

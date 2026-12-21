@@ -12,14 +12,14 @@ import { getBookingStatus } from '@atb/modules/flexible';
 import style from './details-body.module.css';
 import {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
 } from '@atb/page-modules/assistant';
 import { isDefined } from '@atb/utils/presence';
 import { withinZoneIds } from '../utils';
 import { useLiveVehicleServiceJourneyIds } from '@atb/page-modules/assistant/details/use-live-vehicle-ids';
 
 type DetailsBodyProps = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
 };
 
 export function AssistantDetailsBody({ tripPattern }: DetailsBodyProps) {

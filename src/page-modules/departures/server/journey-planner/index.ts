@@ -35,7 +35,7 @@ import {
   NearestStopPlacesQuery,
   NearestStopPlacesQueryVariables,
 } from '@atb/page-modules/departures/journey-gql/nearest-stop-places.generated.ts';
-import { SituationFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { SituationFragment } from '@atb/modules/situations-and-notices/journey-gql/situation.generated.ts';
 import { getSecondsUntilMidnight } from '@atb/utils/date';
 import { NUMBER_OF_DEPARTURES } from '@atb/page-modules/departures/utils';
 

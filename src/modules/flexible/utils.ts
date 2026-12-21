@@ -4,10 +4,10 @@ import {
   iso8601DurationToSeconds,
   secondsBetween,
 } from '@atb/utils/date';
-import { TripWithDetailsLineFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { LegFragment } from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
 import { BookingArrangementType } from '@atb/page-modules/assistant';
 
-export const isLineFlexibleTransport = (line?: TripWithDetailsLineFragment) =>
+export const isLineFlexibleTransport = (line?: LegFragment['line']) =>
   !!line?.flexibleLineType;
 
 export const getBookingStatus = (

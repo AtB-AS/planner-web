@@ -17,6 +17,7 @@ describe('is line flexible transport', function () {
   it('should be flexible transport line', () => {
     expect(
       isLineFlexibleTransport({
+        id: 'ATB:Line:1',
         name: 'Rundtur',
         publicCode: 'O',
         flexibleLineType: 'flex',

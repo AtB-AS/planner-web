@@ -4,7 +4,7 @@ import { Mode } from '@atb/modules/graphql-types';
 import { isSubModeBoat } from '@atb/modules/transport-mode';
 import {
   ExtendedLegType,
-  ExtendedTripPatternWithDetailsType,
+  ExtendedTripPatternType,
 } from '@atb/page-modules/assistant/types';
 import { useTripPatternPrice } from '@atb/page-modules/sales/client/search';
 import { PageText, useTranslation } from '@atb/translations';
@@ -12,7 +12,7 @@ import { formatNumberToString } from '@atb-as/utils';
 import { SummaryRow } from './summary-row';
 
 type PriceSummaryRowProps = {
-  tripPattern: ExtendedTripPatternWithDetailsType;
+  tripPattern: ExtendedTripPatternType;
 };
 
 export function PriceSummaryRow({ tripPattern }: PriceSummaryRowProps) {
@@ -70,7 +70,7 @@ export function PriceSummaryRow({ tripPattern }: PriceSummaryRowProps) {
 }
 
 function disableBoatCombinationTripPatterns(
-  tp: ExtendedTripPatternWithDetailsType,
+  tp: ExtendedTripPatternType,
   disableBoatComboPriceSearch: boolean,
 ): boolean {
   const isBoatLeg = (leg: ExtendedLegType) =>

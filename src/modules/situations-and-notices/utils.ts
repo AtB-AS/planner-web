@@ -6,10 +6,8 @@ import { onlyUniques, onlyUniquesBasedOnField } from '@atb/utils/only-uniques';
 import { isDefined } from '@atb/utils/presence';
 import { Statuses } from '@atb/modules/theme';
 import { isAfter, isBefore } from 'date-fns';
-import {
-  NoticeFragment,
-  SituationFragment,
-} from '@atb/page-modules/assistant/journey-gql/trip-with-details.generated.ts';
+import { NoticeFragment } from './journey-gql/notice.generated.ts';
+import { SituationFragment } from './journey-gql/situation.generated.ts';
 
 export const getMessageTypeForSituation = (situation: SituationFragment) =>
   situation.reportType === 'incident' ? 'warning' : 'info';

@@ -1,5 +1,5 @@
 import TTLCache from '@isaacs/ttlcache';
-import { FromToTripQuery, TripsType } from '../types';
+import { FromToTripQuery, TripsType } from '@atb/page-modules/assistant/types';
 
 let tripCache: TTLCache<string, TripsType> | null = null;
 

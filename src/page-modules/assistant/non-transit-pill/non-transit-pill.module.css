@@ -1,0 +1,5 @@
+/* Places the message on its own line below non-transit pills */
+.error {
+  flex-basis: 100%;
+  order: 1;
+}
