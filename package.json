@@ -1,6 +1,6 @@
 {
   "name": "@atb-as/planner-web",
-  "version": "3.32.0",
+  "version": "3.33.1",
   "private": true,
   "license": "EUPL-1.2",
   "engines": {
@@ -51,7 +51,7 @@
     "@isaacs/ttlcache": "^1.4.1",
     "@leile/lobo-t": "^1.0.5",
     "@mapbox/polyline": "^1.2.1",
-    "@mrfylke/contact-form": "^0.2.3",
+    "@mrfylke/contact-form": "^0.2.5",
     "@react-aria/focus": "^3.21.0",
     "@react-hook/resize-observer": "^2.0.2",
     "@resvg/resvg-js": "^2.6.2",
@@ -64,8 +64,6 @@
     "cookies-next": "^6.1.0",
     "cors": "^2.8.5",
     "date-fns": "^4.1.0",
-    "detect-nearest-browser-locale": "^19.0.0",
-    "detect-nearest-locale": "^1.0.1",
     "dotenv": "^17.4.2",
     "downshift": "^9.0.10",
     "firebase": "^12.1.0",

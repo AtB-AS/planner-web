@@ -12,23 +12,36 @@ import { createTripQuery } from './utils';
  *
  * @param tripQuery - The trip query the page currently shows
  * @returns `navigate` to change the search, `getLatestTripQuery` to read it
- * including pending changes, and `isPerformingSearchNavigation`.
+ * including pending changes, `isPerformingSearchNavigation`, and
+ * `externalChangeKey`, which changes when the search is changed by something
+ * other than `navigate`, e.g. the home link or back/forward. Use it as a `key`
+ * to reset inputs that keep their own state.
  */
 export function useTripQueryNavigation(tripQuery: FromToTripQuery) {
   const router = useRouter();
   const [isPerformingSearchNavigation, setIsPerformingSearchNavigation] =
     useState(false);
+  const [externalChangeKey, setExternalChangeKey] = useState(0);
 
   const tripQueryPropRef = useRef(tripQuery);
   const latestTripQueryRef = useRef(tripQuery);
   const navigationIdRef = useRef(0);
   const isNavigatingRef = useRef(false);
 
+  const syncWithTripQueryProp = () => {
+    if (
+      !isSameTripQuery(tripQueryPropRef.current, latestTripQueryRef.current)
+    ) {
+      setExternalChangeKey((key) => key + 1);
+    }
+    latestTripQueryRef.current = tripQueryPropRef.current;
+  };
+
   useEffect(() => {
     tripQueryPropRef.current = tripQuery;
     // Sync with navigations not started here, e.g. back/forward.
     if (!isNavigatingRef.current) {
-      latestTripQueryRef.current = tripQuery;
+      syncWithTripQueryProp();
     }
   }, [tripQuery]);
 
@@ -63,7 +76,7 @@ export function useTripQueryNavigation(tripQuery: FromToTripQuery) {
         // If the navigation failed or was cancelled, the URL never changed, so
         // go back to the trip query the page shows.
         if (!didNavigate) {
-          latestTripQueryRef.current = tripQueryPropRef.current;
+          syncWithTripQueryProp();
         }
         setIsPerformingSearchNavigation(false);
       }
@@ -72,5 +85,16 @@ export function useTripQueryNavigation(tripQuery: FromToTripQuery) {
 
   const getLatestTripQuery = () => latestTripQueryRef.current;
 
-  return { navigate, getLatestTripQuery, isPerformingSearchNavigation };
+  return {
+    navigate,
+    getLatestTripQuery,
+    isPerformingSearchNavigation,
+    externalChangeKey,
+  };
+}
+
+function isSameTripQuery(a: FromToTripQuery, b: FromToTripQuery) {
+  return (
+    JSON.stringify(createTripQuery(a)) === JSON.stringify(createTripQuery(b))
+  );
 }

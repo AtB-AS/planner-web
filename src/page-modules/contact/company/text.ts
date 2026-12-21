@@ -5,7 +5,7 @@ import {
 } from '@mrfylke/contact-form';
 
 export const CompanyText = {
-  title: _('Bedrift', 'Company', 'Bedrift'),
+  title: _('For bedrifter', 'For companies', 'For bedrifter'),
   category: {
     title: _(
       'Hva gjelder henvendelsen?',

@@ -182,6 +182,54 @@ describe('useTripQueryNavigation', () => {
     expect(result.current.getLatestTripQuery().from).toBe(fromFeature);
   });
 
+  it('should change the external change key when the trip query changes from outside, e.g. the home link', () => {
+    const searchedTripQuery: FromToTripQuery = {
+      ...emptyTripQuery,
+      from: fromFeature,
+      walkSpeed: 2,
+    };
+    const { result, rerender } = renderHook(
+      ({ tripQuery }) => useTripQueryNavigation(tripQuery),
+      { initialProps: { tripQuery: searchedTripQuery } },
+    );
+    const initialKey = result.current.externalChangeKey;
+
+    rerender({ tripQuery: emptyTripQuery });
+
+    expect(result.current.externalChangeKey).not.toBe(initialKey);
+  });
+
+  it('should not change the external change key for its own navigations', async () => {
+    const navigation = pendingNavigation();
+    const { result, rerender } = renderHook(
+      ({ tripQuery }) => useTripQueryNavigation(tripQuery),
+      { initialProps: { tripQuery: emptyTripQuery } },
+    );
+    const initialKey = result.current.externalChangeKey;
+
+    act(() => {
+      result.current.navigate({ walkSpeed: 2 });
+    });
+    await act(async () => navigation.resolve(true));
+    // The page receives the requested trip query after the navigation.
+    rerender({ tripQuery: { ...emptyTripQuery, walkSpeed: 2 } });
+
+    expect(result.current.externalChangeKey).toBe(initialKey);
+  });
+
+  it('should change the external change key when the navigation is cancelled', async () => {
+    const navigation = pendingNavigation();
+    const { result } = renderHook(() => useTripQueryNavigation(emptyTripQuery));
+    const initialKey = result.current.externalChangeKey;
+
+    act(() => {
+      result.current.navigate({ walkSpeed: 2 });
+    });
+    await act(async () => navigation.resolve(false));
+
+    expect(result.current.externalChangeKey).not.toBe(initialKey);
+  });
+
   it('should use replace when requested', () => {
     replace.mockReturnValueOnce(new Promise(() => {}));
     const { result } = renderHook(() => useTripQueryNavigation(emptyTripQuery));
