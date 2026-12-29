@@ -45,7 +45,7 @@
   opacity: 0.2;
 }
 .checkbox--error {
-  border-color: token('color.status.error.primary.background');
+  border-color: token('color.surface.error.strong.background');
 }
 .checkbox__checkbox {
   position: absolute;

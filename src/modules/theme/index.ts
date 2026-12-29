@@ -1,4 +1,4 @@
-import { createThemesFor } from '@atb-as/theme';
+import { createThemesFor, type SurfaceColorName } from '@atb-as/theme';
 import { useDarkmodeCookie } from '@atb/modules/cookies';
 import { currentOrg } from '@atb/modules/org-data';
 import { useEffect } from 'react';
@@ -10,11 +10,15 @@ import {
 import { getThemeVariant } from './theme-variant';
 
 export type {
-  StatusColorName as Statuses,
   TransportColors,
   ContrastColor,
   TextColorType,
 } from '@atb-as/theme';
+
+export type Statuses = Extract<
+  SurfaceColorName,
+  'valid' | 'info' | 'warning' | 'error'
+>;
 
 export const theme = createThemesFor(getThemeVariant(currentOrg));
 

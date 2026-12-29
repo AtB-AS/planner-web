@@ -16,10 +16,10 @@
 }
 
 .container--error {
-  border: 1px solid token('color.status.error.primary.background');
+  border: 1px solid token('color.surface.error.strong.background');
 }
 .container--warning {
-  border: 1px solid token('color.status.warning.primary.background');
+  border: 1px solid token('color.surface.warning.strong.background');
 }
 
 .container:focus-within {

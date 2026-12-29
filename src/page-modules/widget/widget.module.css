@@ -19,8 +19,8 @@
   margin-top: token('spacing.medium');
   padding: token('spacing.medium');
   border-radius: token('border.radius.regular');
-  background-color: token('color.status.info.secondary.background');
-  color: token('color.status.info.secondary.foreground.primary');
+  background-color: token('color.surface.info.subtle.background');
+  color: token('color.surface.info.subtle.foreground.primary');
 }
 
 .main details summary {

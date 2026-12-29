@@ -64,14 +64,14 @@ const useTagColors = (
   type: TagStatuses,
 ): HTMLAttributes<HTMLDivElement>['style'] => {
   const {
-    color: { status, foreground },
+    color: { surface, foreground },
   } = useTheme();
 
   switch (type) {
     case 'primary':
       return {
-        backgroundColor: status.info.primary.background,
-        borderColor: status.info.primary.background,
+        backgroundColor: surface.info.strong.background,
+        borderColor: surface.info.strong.background,
         color: foreground.inverse.primary,
       };
     case 'secondary':
@@ -85,9 +85,9 @@ const useTagColors = (
     case 'warning':
     case 'info':
       return {
-        backgroundColor: status[type].secondary.background,
-        borderColor: status[type].primary.background,
-        color: status[type].secondary.foreground.primary,
+        backgroundColor: surface[type].subtle.background,
+        borderColor: surface[type].strong.background,
+        color: surface[type].subtle.foreground.primary,
       };
   }
 };

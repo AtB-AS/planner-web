@@ -83,7 +83,7 @@
 
 .transportMode input:focus-visible ~ label {
   box-shadow: inset 0 0 0 token('border.width.medium')
-    token('color.status.info.primary.background');
+    token('color.surface.info.strong.background');
 }
 
 .transportMode input:hover ~ label {

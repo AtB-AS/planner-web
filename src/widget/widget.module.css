@@ -374,8 +374,8 @@ a.tabSelected {
 }
 
 .messageBox {
-  background: token('color.status.error.primary.background');
-  color: token('color.status.error.primary.foreground.primary');
+  background: token('color.surface.error.strong.background');
+  color: token('color.surface.error.strong.foreground.primary');
   display: flex;
   padding: token('spacing.medium');
   border-radius: token('border.radius.regular');
