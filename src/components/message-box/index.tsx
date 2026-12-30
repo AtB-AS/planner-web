@@ -41,13 +41,13 @@ export const MessageBox = ({
   subtle = false,
 }: MessageBoxProps) => {
   const {
-    color: { status },
+    color: { surface },
   } = useTheme();
   const { t } = useTranslation();
   const backgroundColorStyle: HTMLAttributes<HTMLDivElement>['style'] = {
-    borderColor: subtle ? undefined : status[type].primary.background,
-    backgroundColor: subtle ? undefined : status[type].secondary.background,
-    color: status[type].secondary.foreground.primary,
+    borderColor: subtle ? undefined : surface[type].strong.background,
+    backgroundColor: subtle ? undefined : surface[type].subtle.background,
+    color: surface[type].subtle.foreground.primary,
   };
   const overrideMode = useStatusThemeColor(type);
   const aria = modeToAria(type);
@@ -107,7 +107,7 @@ export const MessageBox = ({
 
 function useStatusThemeColor(mode: MessageMode): MonoIconProps['overrideMode'] {
   const {
-    color: { status },
+    color: { surface },
   } = useTheme();
 
   let overrideColor: MonoIconProps['overrideMode'] = undefined;
@@ -115,22 +115,22 @@ function useStatusThemeColor(mode: MessageMode): MonoIconProps['overrideMode'] {
   switch (mode) {
     case 'error':
       overrideColor = colorToOverrideMode(
-        status.error.secondary.foreground.primary,
+        surface.error.subtle.foreground.primary,
       );
       break;
     case 'valid':
       overrideColor = colorToOverrideMode(
-        status.valid.secondary.foreground.primary,
+        surface.valid.subtle.foreground.primary,
       );
       break;
     case 'warning':
       overrideColor = colorToOverrideMode(
-        status.warning.secondary.foreground.primary,
+        surface.warning.subtle.foreground.primary,
       );
       break;
     case 'info':
       overrideColor = colorToOverrideMode(
-        status.info.secondary.foreground.primary,
+        surface.info.subtle.foreground.primary,
       );
       break;
   }
